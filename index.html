@@ -1,0 +1,1238 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Writing Lab · Gewinnerinnen?</title>
+<style>
+:root{
+  --schiefer:#4C6B73; --schiefer-dunkel:#3A555C; --akzent:#7C9CB4; --akzent-zart:#E5ECF1;
+  --papier:#F5F0E6; --blatt:#FFFDF9; --tinte:#24344D; --tinte-2:#55617A; --rahmen:#C9BFA8; --rahmen-zart:#E4DDCE;
+  --gruen:#3D6B55; --gruen-zart:#E4EEE7; --rot:#A03E2E; --rot-zart:#F7E5E0; --ocker:#8A6216; --ocker-zart:#F4EAD4;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  /* Rollen in der Farbansicht */
+  --r-masstab:#3A555C; --r-nennen:#E5ECF1; --r-erklaeren:#E4EEE7; --r-beleg:#F4EAD4; --r-frage:#EFE6F3; --r-einwand:#F7E5E0; --r-gesamt:#ECE6D6;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--tinte);font-family:var(--sans);font-size:17px;line-height:1.5;min-height:100vh}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button,label,input,select{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--schiefer-dunkel);outline-offset:2px}
+.leiste :focus-visible{outline-color:#fff}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+.hidden{display:none !important}
+.kicker{display:block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--schiefer)}
+.leise{color:var(--tinte-2);font-size:15px}
+h2{font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.2;margin:28px 0 8px}
+h3{font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.25;margin:0 0 6px}
+p{margin:8px 0}
+
+/* Kopfleiste */
+.leiste{position:sticky;top:0;z-index:10;background:var(--schiefer);color:#fff;padding-top:env(safe-area-inset-top);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.leiste-in{max-width:820px;margin:0 auto;padding:8px 16px 4px;display:flex;align-items:center;gap:12px}
+.kopf-titel{display:flex;flex-direction:column;min-width:0;flex:1 1 auto;line-height:1.2}
+.kopf-titel .marke{font-family:var(--serif);font-weight:600;font-size:18px;white-space:nowrap}
+.kopf-titel .unter{font-size:13px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.schalter{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;font-size:15px;font-weight:600;white-space:nowrap}
+.schalter input{width:22px;height:22px;accent-color:#fff}
+.sichern{position:relative}
+.sichern summary{list-style:none;min-height:44px;display:flex;align-items:center;padding:0 12px;border:2px solid rgba(255,255,255,.85);border-radius:10px;font-weight:700;font-size:15px;cursor:pointer}
+.sichern summary::-webkit-details-marker{display:none}
+.sichern-panel{position:absolute;right:0;top:calc(100% + 6px);width:min(300px,calc(100vw - 32px));background:var(--blatt);color:var(--tinte);border:1px solid var(--rahmen);border-radius:12px;padding:12px;box-shadow:0 10px 30px rgba(36,52,77,.2);display:flex;flex-direction:column;gap:8px;z-index:20}
+.sichern-panel .leise{margin:0;font-size:14px}
+.wahlreihe{display:flex;flex-direction:column;gap:0}
+.schritte{list-style:none;margin:0 auto;padding:4px 12px 10px;max-width:820px;display:flex;gap:4px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.schritte li{flex:1 0 auto}
+.schritte button{width:100%;min-height:44px;border:0;border-radius:8px;background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:600;padding:4px 8px;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px}
+.schritte .nr{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.6);font-size:12px}
+.schritte li.fertig .nr{background:#fff;color:var(--schiefer);border-color:#fff}
+.schritte li.jetzt button{background:#fff;color:var(--schiefer)}
+.schritte li.jetzt .nr{border-color:var(--schiefer)}
+.schritte li.zu button{opacity:.55}
+@media (max-width:700px){ .schritte .wort{display:none} .schritte li.jetzt .wort{display:inline} }
+
+/* Karten und Bausteine */
+main{padding-bottom:24px}
+.karte{background:var(--blatt);border:1px solid var(--rahmen);border-radius:12px;padding:16px;margin:16px 0;box-shadow:0 4px 14px rgba(36,52,77,.05)}
+.karte.betont{border-top:5px solid var(--schiefer)}
+.deckel{margin:24px 0 16px;padding:24px 20px;background:var(--blatt);border:1px solid var(--rahmen);border-top:6px solid var(--schiefer);border-radius:6px;box-shadow:0 8px 22px rgba(36,52,77,.07)}
+.deckel h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,7vw,48px);line-height:1.1;margin:8px 0 0}
+.leitfrage{border-left:4px solid var(--akzent);padding:4px 0 4px 16px;margin:18px 0 8px}
+.leitfrage p{margin:4px 0 0;font-family:var(--serif);font-size:21px;line-height:1.35;font-weight:600}
+.liste{padding-left:1.3em;margin:6px 0}
+.liste li{margin:0 0 6px}
+.zeile{display:flex;gap:8px;align-items:center;margin:8px 0}
+.zeile input[type=text]{flex:1 1 auto}
+input[type=text],textarea,select{width:100%;border-radius:10px;border:1.5px solid var(--rahmen);background:#fff;padding:10px 12px;font-size:17px;line-height:1.45}
+textarea{min-height:96px;resize:vertical;font-family:var(--serif);font-size:18px}
+textarea.kurz{min-height:64px}
+input[type=text]:focus,textarea:focus,select:focus{border-color:var(--schiefer);outline:none;box-shadow:0 0 0 3px var(--akzent-zart)}
+.wahl{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:8px 10px;margin:4px 0;border:1.5px solid var(--rahmen-zart);border-radius:10px;background:#fff;cursor:pointer}
+.wahl input{width:22px;height:22px;margin:1px 0 0;flex:0 0 auto;accent-color:var(--schiefer)}
+.wahl:has(input:checked){border-color:var(--schiefer);background:var(--akzent-zart)}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--schiefer);background:#fff;color:var(--schiefer-dunkel);font-weight:700}
+.btn.voll{background:var(--schiefer);color:#fff}
+.btn.klein{min-height:44px;padding:4px 12px;font-size:15px;border-width:1.5px}
+.btn.leise-btn{border-color:var(--rahmen);color:var(--tinte-2);font-weight:600}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.knoepfe{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.pruefpunkte{margin:8px 0;padding:10px 12px 10px 14px;border-left:4px solid var(--akzent);background:var(--akzent-zart);border-radius:0 10px 10px 0;font-size:15.5px}
+.pruefpunkte ul{margin:4px 0 0;padding-left:1.2em}
+.hinweise{list-style:none;margin:8px 0 0;padding:0}
+.hinweise li{margin:6px 0;padding:8px 12px;border-radius:10px;background:var(--ocker-zart);border:1px solid #E2CFA5;font-size:15.5px}
+.hinweise li.gut{background:var(--gruen-zart);border-color:#BFD5C6}
+.hinweise li.rot{background:var(--rot-zart);border-color:#E7C2B8}
+.hinweis{margin:12px 0;padding:12px 14px;border-radius:10px;background:var(--ocker-zart);border:1px solid #E2CFA5;font-size:15.5px}
+.satzanfaenge{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px;align-items:center}
+.satzanfaenge .kicker{width:100%}
+.satzanfaenge button{min-height:44px;padding:4px 10px;border-radius:999px;border:1.5px solid var(--akzent);background:#fff;color:var(--schiefer-dunkel);font-size:14.5px;text-align:left}
+details.beispiel{margin:10px 0;border:1px dashed var(--rahmen);border-radius:10px;padding:8px 12px;background:#fff}
+details.beispiel summary{cursor:pointer;font-weight:700;color:var(--schiefer-dunkel);min-height:32px}
+details.beispiel p{font-family:var(--serif)}
+.impulse{margin:10px 0}
+.impulse ol{margin:6px 0;padding-left:1.3em}
+.impulse li{margin:4px 0;font-family:var(--serif);font-size:17px}
+.zahl{font-variant-numeric:tabular-nums;font-weight:700}
+.status{font-size:14.5px;color:var(--tinte-2);margin:4px 0}
+.status.ok{color:var(--gruen)}
+.status.nein{color:var(--rot)}
+.sperre{color:var(--rot);font-weight:600;margin:0;min-height:0}
+.sperre:empty{display:none}
+.fuss{position:sticky;bottom:0;background:linear-gradient(rgba(245,240,230,0),var(--papier) 30%);padding:18px 16px calc(12px + env(safe-area-inset-bottom));z-index:5}
+.fuss .knoepfe{max-width:820px;margin:0 auto}
+/* Stoff und Planung */
+.befund{border:1.5px solid var(--rahmen-zart);border-left:6px solid var(--akzent);border-radius:10px;padding:10px;margin:10px 0;background:#fff}
+.befund.seite-dagegen{border-left-color:var(--ocker)}
+.befund.seite-haelt{border-left-color:var(--rot);background:#FCF8F6}
+.befund-zeile{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.befund-zeile input{grid-column:1 / -1}
+.befund-zeile .btn{justify-self:start}
+@media (min-width:640px){ .befund-zeile{grid-template-columns:1.2fr 1fr 1.3fr auto} .befund-zeile input{grid-column:auto} }
+.hinweis.rot{background:var(--rot-zart);border-color:#E7C2B8}
+.hinweis.gut{background:var(--gruen-zart);border-color:#BFD5C6}
+.fund{display:inline-block;font-size:13.5px;font-weight:700;color:var(--schiefer-dunkel);background:var(--akzent-zart);border-radius:6px;padding:1px 7px;margin-top:4px;white-space:nowrap}
+.kartenfeld{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:12px}
+.stoffkarte{border:1px solid var(--rahmen);border-radius:10px;padding:10px 12px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.stoffkarte p{margin:0;font-family:var(--serif);font-size:16.5px}
+.stoffkarte.genommen{opacity:.6}
+.kartenknoepfe{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.kartenknoepfe .kicker{width:100%}
+.matrix{width:100%;border-collapse:collapse;font-size:15.5px}
+.matrix th,.matrix td{border:1px solid var(--rahmen-zart);padding:6px 8px;text-align:center}
+.matrix th[scope=row]{text-align:left;font-weight:600}
+.matrix td.luecke{background:var(--ocker-zart);color:var(--ocker);font-weight:700}
+.plan{border:1.5px solid var(--rahmen-zart);border-radius:10px;padding:10px;margin:10px 0;background:#fff;display:flex;flex-direction:column;gap:8px}
+.plan-kopf{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.plan-knoepfe{display:flex;gap:4px}
+.befundwahl .wahl{font-size:15.5px}
+.argkarte{background:var(--blatt);border:1px solid var(--rahmen);border-top:5px solid var(--akzent);border-radius:12px;padding:14px;margin:16px 0;display:flex;flex-direction:column;gap:10px}
+.teil{display:flex;flex-direction:column;gap:4px}
+.teil-titel{font-weight:700;color:var(--schiefer-dunkel)}
+.teil .leise{margin:0}
+.plan-notiz{margin:0}
+.absatz-vorschau{border-radius:10px;background:#fff;border:1px dashed var(--rahmen);padding:8px 12px}
+.absatz{margin:4px 0 0;font-family:var(--serif);font-size:17.5px;line-height:1.6}
+.status .ok{color:var(--gruen);font-weight:700}
+.status .nein{color:var(--rot);font-weight:600}
+.rolle-nennen{background:var(--r-nennen)} .rolle-erklaeren{background:var(--r-erklaeren)} .rolle-beleg{background:var(--r-beleg)}
+.rolle-frage{background:var(--r-frage)} .rolle-einwand{background:var(--r-einwand)}
+/* Rollen der Wiedergabe (zusammenfassen): Vorstellung, Intention und Quellenwert, Abschnitte im Wechsel */
+.rolle-vorstellung{background:var(--r-nennen)} .rolle-einordnung{background:var(--r-frage)} .rolle-abschnitt{background:var(--r-erklaeren)} .rolle-abschnitt2{background:var(--r-beleg)}
+/* Rollen beim Vergleichen: Absätze je Kriterium im Wechsel, Ergebnis, Gewichtung */
+.rolle-kriterium{background:var(--r-erklaeren)} .rolle-kriterium2{background:var(--r-beleg)} .rolle-ergebnis{background:var(--r-frage)} .rolle-gewichtung{background:var(--r-nennen)}
+/* Rollen beim Analysieren (je Aspekt Leitsatz, Stelle, Deutung, Bezug; die Quelle selbst; Gesamtaussage) und beim
+   Erläutern (je Aspekt Aussage der Quelle, Zusammenhang, Bedeutung; Einordnung als „gesamt“) */
+.rolle-leitsatz{background:var(--r-nennen)} .rolle-stelle{background:var(--r-beleg)} .rolle-deutung{background:var(--r-erklaeren)} .rolle-bezug{background:var(--r-frage)}
+.rolle-ueberrest{background:var(--r-einwand)} .rolle-gesamt{background:var(--r-gesamt)}
+.rolle-aussage{background:var(--r-beleg)} .rolle-zusammenhang{background:var(--r-erklaeren)} .rolle-bedeutung{background:var(--r-frage)}
+/* Beschriftung neben einem Zeilenfeld („Zeile in M1“) bleibt auf einer Zeile */
+.zeile > span.leise{white-space:nowrap}
+.absatz span,details.beispiel span[class^=rolle]{border-radius:4px;padding:1px 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.abgleich{list-style:none;padding:0;margin:6px 0}
+.abgleich li{padding:8px 10px;border:1px solid var(--rahmen-zart);border-radius:10px;margin:6px 0;background:#fff;font-family:var(--serif)}
+#gesamt .absatz{margin:0 0 12px}
+.legende{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.legende span{border-radius:6px;padding:2px 8px}
+textarea.endfassung{min-height:420px}
+.wahl.auto{cursor:default}
+.wahl.auto.erfuellt{border-color:#BFD5C6;background:var(--gruen-zart)}
+.wahl.auto.offen{border-color:#E2CFA5;background:var(--ocker-zart)}
+.marke-auto{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;flex:0 0 auto;font-weight:700;color:#fff;background:var(--gruen)}
+.wahl.auto.offen .marke-auto{background:var(--ocker)}
+.kern-stern{color:var(--ocker);font-weight:700}
+.knoepfe.abgabe{justify-content:flex-start;margin-top:10px}
+/* Vergleichstabelle: eine Karte je Punkt; die beiden Seiten erst ab 640 px nebeneinander, darunter untereinander */
+.vg-kriterium{margin:24px 0 0}
+.vg-punkt{font-family:var(--serif);font-weight:600;font-size:18px;margin:0}
+.vg-seiten{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:640px){ .vg-seiten{grid-template-columns:1fr 1fr} }
+.vg-seite{display:flex;flex-direction:column;gap:6px;min-width:0;border-left:4px solid var(--akzent);padding-left:10px}
+.vg-seite.seite-b{border-left-color:var(--ocker)}
+.vg-seite .zeile{margin:0}
+.vg-seite .zeile span{white-space:nowrap}
+.vg-fest{display:flex;flex-wrap:wrap;gap:6px}
+.vg-fest .teil-titel{width:100%}
+.vg-fest .wahl{flex:1 1 120px;margin:0}
+.vg-seiten-vorstellung{list-style:none;margin:6px 0;padding:0}
+.vg-seiten-vorstellung li{margin:6px 0;padding:8px 12px;border-left:4px solid var(--akzent);background:#fff;border-radius:0 10px 10px 0}
+.vg-seiten-vorstellung li.seite-b{border-left-color:var(--ocker)}
+#druck{display:none}
+@media print{
+  .leiste,.fuss,main{display:none !important} body{background:#fff;color:#000}
+  #druck{display:block;font-family:var(--serif);font-size:12pt;line-height:1.55;margin:0}
+  #druck p{margin:0 0 9pt;orphans:3;widows:3}
+  #druck .druck-kopf{font-family:var(--sans);font-size:9pt;letter-spacing:.08em;text-transform:uppercase;color:#444}
+  #druck .druck-name{font-family:var(--sans);font-size:11pt}
+  #druck .druck-auftrag{font-weight:600;border-bottom:1px solid #999;padding-bottom:6pt;margin-bottom:12pt}
+  #druck .druck-fuss{font-family:var(--sans);font-size:9pt;color:#555;margin-top:14pt}
+  @page{margin:20mm 18mm}
+}
+</style>
+</head>
+<body>
+<header class="leiste">
+  <div class="leiste-in">
+    <div class="kopf-titel"><span class="marke">Writing Lab</span><span class="unter" id="kopf-unter"></span></div>
+    <label class="schalter"><input type="checkbox" id="hilfen" checked> Hilfen</label>
+    <details class="sichern" id="sichern"><summary>Sichern</summary>
+      <div class="sichern-panel">
+        <button type="button" class="btn klein" data-aktion="kopieren">Text kopieren</button>
+        <button type="button" class="btn klein" data-aktion="datei-sichern">Stand als Datei sichern</button>
+        <button type="button" class="btn klein" data-aktion="datei-laden">Stand aus Datei laden</button>
+        <p class="leise">Gespeichert wird automatisch auf diesem Gerät. Für ein anderes Gerät: Stand als Datei sichern und dort laden.</p>
+        <p class="status" id="meldung" role="status"></p>
+      </div></details>
+  </div>
+  <nav aria-label="Schritte"><ol class="schritte" id="schritte"></ol></nav>
+</header>
+<main class="wrap" id="inhalt" tabindex="-1"></main>
+<div class="fuss">
+  <p id="sperre" class="sperre wrap" role="status"></p>
+  <div class="knoepfe"><button class="btn leise-btn" id="zurueck" type="button">Zurück</button><button class="btn voll" id="weiter" type="button">Weiter</button></div>
+</div>
+<section id="druck" aria-hidden="true"></section>
+<input type="file" id="datei" accept=".json,application/json" class="hidden" aria-hidden="true" tabindex="-1">
+<script>
+"use strict";
+const THEMA = {"kennung": "gewinnerinnen", "version": "1.0", "titel": "Gewinnerinnen?", "kurs": "GE12 · Geschichte", "operator": "erörtern", "auftrag": "Erörtere, ob die Frauen als „Gewinnerinnen“ des Ersten Weltkriegs bezeichnet werden können.", "frage_kurz": "Gewinnerinnen", "ausgabe": "WritingLab_Gewinnerinnen.html", "speicher": "writinglabGewinnerinnen_s1", "materialien": [{"id": "M22", "art": "Statistik", "text": "Beschäftigung erwachsener Arbeiterinnen nach Industriezweigen 1914–1918 (März 1914 = 100)"}, {"id": "M23", "art": "Darstellung", "text": "Sabine Hering, Historikerin (1990)"}, {"id": "M12", "art": "Darstellung", "text": "Gerd Krumeich, Historiker (2014)"}, {"id": "M24", "art": "Darstellung", "text": "Barbara Guttmann, Historikerin (1989)"}, {"id": "M11", "art": "Quelle", "text": "Brief der Frauenverbände an den Reichskanzler vom 25.10.1918, abgedruckt in „Die Gleichheit“ (8.11.1918)"}, {"id": "Chronik", "art": "Zeittafel", "text": "Chronik Oktober 1918 bis Januar 1919"}], "masstaebe": [{"id": "arbeit", "name": "Arbeit und Lohn", "erkennung": ["arbeit", "lohn", "löhn", "verdien", "erwerb", "einkomm", "beruf", "beschäftig", "fabrik", "industrie", "führungsaufgab", "aufstieg", "angestellt"]}, {"id": "rechte", "name": "politische Rechte", "erkennung": ["recht", "wahl", "mitbestimm", "politisch", "staatsbürger", "gleichberechtig", "mitsprache", "stimme"]}, {"id": "rolle", "name": "Rolle und Frauenbild", "erkennung": ["rolle", "frauenbild", "bild der frau", "bild von frau", "herd", "hausfrau", "mutter", "stellung der frau", "ansehen", "domäne", "vorurteil", "geschlechterbild", "selbstbewusst"]}], "vergleiche": [{"id": "1914", "text": "mit der Lage der Frauen vor 1914", "hinweis": ""}, {"id": "maenner", "text": "mit der Lage der Männer", "hinweis": ""}, {"id": "heute", "text": "mit der heutigen Gleichberechtigung", "hinweis": "Das ist ein heutiger Maßstab, also ein Werturteil. Halte es vom Sachurteil getrennt und kennzeichne es im Text."}], "karten": [{"id": "k01", "masstab": "arbeit", "fund": "M23, Z. 1–5", "text": "Hering: Elf Millionen Männer räumten im Krieg ihre Arbeitsplätze; für Frauen ergaben sich viele Chancen, ein- und aufzusteigen."}, {"id": "k02", "masstab": "arbeit", "fund": "M23, Z. 7–9", "text": "Hering: Beschäftigungslage und Entlohnung der Frauen hätten sich im Krieg deutlich verbessert."}, {"id": "k03", "masstab": "arbeit", "fund": "M23, Z. 9–11", "text": "Hering: Der Abstand zwischen Frauen- und Männerlöhnen wurde kleiner."}, {"id": "k04", "masstab": "rolle", "fund": "M23, Z. 13–15", "text": "Hering: Frauen arbeiteten im Krieg schrittweise seltener unter männlicher Leitung."}, {"id": "k05", "masstab": "arbeit", "fund": "M23, Z. 19–26", "text": "Hering: Frauen mit Berufsausbildung oder Studium bekamen umgehend Führungsaufgaben."}, {"id": "k06", "masstab": "arbeit", "fund": "M12, Z. 37–41", "text": "Krumeich: Arbeiterfrauen waren in der Kriegsgesellschaft wenig mehr als billige Arbeitskräfte; sie füllten die Plätze der eingezogenen Männer."}, {"id": "k07", "masstab": "arbeit", "fund": "M12, Z. 46–47", "text": "Krumeich: Die Löhne der Arbeiterinnen lagen weit unter denen der Männer."}, {"id": "k08", "masstab": "arbeit", "fund": "M12, Z. 47–52", "text": "Krumeich: Ab 1916 reichte der Lohn nicht mehr für Lebensmittel; viele Frauen standen täglich stundenlang Schlange."}, {"id": "k09", "masstab": "arbeit", "fund": "M12, Z. 57–60", "text": "Krumeich: Nach dem Waffenstillstand verloren die Frauen ihre Arbeitsplätze in den Fabriken wieder."}, {"id": "k10", "masstab": "arbeit", "fund": "M12, Z. 62–65", "text": "Krumeich: Einem Teil der Frauen gelang der Aufstieg in die im Krieg entstandene Mittelschicht der Angestellten."}, {"id": "k11", "masstab": "rolle", "fund": "M12, Z. 69–72", "text": "Krumeich: Büroarbeit war vor 1914 fast nur Männern vorbehalten; seit dem Krieg wurden dafür zunehmend Frauen eingestellt, und das ist so geblieben."}, {"id": "k12", "masstab": "", "fund": "M12, Z. 13–15", "text": "Krumeich: Die soziale Schicht hatte damals eine viel größere Bedeutung als das Geschlecht."}, {"id": "k13", "masstab": "rolle", "fund": "M12, Z. 15–24", "text": "Krumeich: Bürgerliche Frauen übernahmen in Vereinen und Verbänden Kontroll- und Steuerungsaufgaben, etwa als Hilfslehrerinnen."}, {"id": "k14", "masstab": "rechte", "fund": "M24, Z. 6–9", "text": "Guttmann: Die Frauen hatten im Krieg auf politischer Ebene keine Mitbestimmungsmöglichkeiten."}, {"id": "k15", "masstab": "rolle", "fund": "M24, Z. 10–12", "text": "Guttmann: Als Arbeitskräfte und als Garantinnen des Bevölkerungswachstums wurden Frauen zum Objekt staatlicher Interessen."}, {"id": "k16", "masstab": "rechte", "fund": "M24, Z. 12–18", "text": "Guttmann berichtet: Der Sozialdemokrat Schulz forderte das Frauenwahlrecht; die Frauen hätten es sich durch ihre Tätigkeit im Krieg erworben."}, {"id": "k17", "masstab": "rechte", "fund": "M24, Z. 20–27", "text": "Guttmann berichtet: Der Nationalliberale von Calker forderte eine Rückbesinnung auf die „eigentliche Domäne der Frau“ und lehnte das Frauenwahlrecht ab."}, {"id": "k18", "masstab": "rolle", "fund": "M24, Z. 28–34", "text": "Guttmann berichtet: Staatssekretär Wallraf dankte den Frauen, hielt ihre politische Betätigung aber für verfehlt und wollte bei Kriegsende die alten Verhältnisse wiederherstellen."}, {"id": "k19", "masstab": "rolle", "fund": "M24, Z. 35–38", "text": "Guttmann: Am Frauenbild der Politiker hatte sich nach fast vier Jahren Krieg wenig geändert: Die Aufgaben der Frau sah man weiter am häuslichen Herd."}, {"id": "k20", "masstab": "rechte", "fund": "M11, Z. 25–27", "text": "Die Frauenverbände begründeten ihre Forderung nach dem Wahlrecht damit, dass sie Staatsbürgerinnen seien."}, {"id": "k21", "masstab": "rechte", "fund": "M11, Z. 14–17", "text": "Die Frauenverbände (M11): Die Frauen kämpften in Deutschland schon seit Jahrzehnten um politische Gleichberechtigung."}, {"id": "k22", "masstab": "rechte", "fund": "Chronik, 28.10.1918", "text": "Die Verfassungsänderung vom 28. Oktober 1918 machte das Reich zur parlamentarischen Monarchie, enthielt aber kein Frauenwahlrecht."}, {"id": "k23", "masstab": "rechte", "fund": "Chronik, 12.11.1918", "text": "Am 12. November 1918 verkündete der Rat der Volksbeauftragten das Wahlrecht für alle Männer und Frauen ab 20 Jahren."}, {"id": "k24", "masstab": "rechte", "fund": "Chronik, 19.1.1919", "text": "Am 19. Januar 1919 durften Frauen zum ersten Mal reichsweit wählen."}, {"id": "k25", "masstab": "arbeit", "fund": "M22", "text": "In der Maschinenindustrie stieg die Zahl der Arbeiterinnen bis September 1918 auf rund das 36-Fache des Stands vom März 1914."}, {"id": "k26", "masstab": "arbeit", "fund": "M22", "text": "In der Textil- und der Bekleidungsindustrie arbeiteten im September 1918 nur noch gut halb so viele Arbeiterinnen wie im März 1914."}], "fallen": [{"id": "f01", "fund": "Chronik, 28.10.1918", "text": "Als Dank für ihre Kriegsarbeit bekamen die Frauen 1918 das Wahlrecht.", "rueckfrage": "Wer verkündete das Wahlrecht, und wann? Und was enthielt die Verfassungsänderung vom 28.10.1918? Schau in die Chronik.", "muster": "(als|zum) (dank|lohn|belohnung)[^.;]{0,80}wahlrecht|wahlrecht[^.;]{0,80}(als|zum) (dank|lohn|belohnung)"}, {"id": "f02", "fund": "M22", "text": "Im September 1918 arbeiteten in der Maschinenindustrie 3 637 Frauen.", "rueckfrage": "Was bedeutet „März 1914 = 100“? Zeigt M22 Anzahlen von Frauen – oder das Verhältnis zum Stand im eigenen Industriezweig?", "muster": "3\\s?\\.?637 (frauen|arbeiterinnen)"}, {"id": "f03", "fund": "M24, Z. 15–18", "text": "Guttmann meint, die Frauen hätten sich das Wahlrecht durch ihre Tätigkeit im Krieg doppelt und dreifach erworben.", "rueckfrage": "Wer spricht in M24, Z. 15–18? Achte auf „Er forderte“ und auf die Anführungszeichen.", "muster": "guttmann[^.;]{0,80}(doppelt und dreifach|erworben)"}, {"id": "f04", "fund": "M12, Z. 12–13", "text": "Krumeich zufolge hat der Krieg zu einem neuen Bild der Frau in der Gesellschaft geführt.", "rueckfrage": "Achte auf die Verbformen in M12, Z. 1–11 („sei“, „habe“): Wessen Sicht gibt Krumeich dort wieder – und was sagt er selbst ab Z. 12?", "muster": "krumeich[^.;]{0,100}neue[ns]? bild"}, {"id": "f05", "fund": "M23, Z. 19–26", "text": "Die Frauen bekamen im Krieg Führungsaufgaben.", "rueckfrage": "Für welche Frauen gilt das laut M23, Z. 19–26?"}, {"id": "f06", "fund": "", "text": "Die Frauen waren keine Gewinnerinnen, denn gleichberechtigt waren sie nicht.", "rueckfrage": "Im Vergleich wozu? Politische Gleichberechtigung forderten die Frauenverbände schon 1918 (M11). Meinst du sie so, wie man sie 1918 verstand – oder so, wie wir sie heute verstehen? Das Zweite wäre ein Werturteil: Trenne es vom Sachurteil.", "bestaetigung": "Gut geprüft: So formuliert, vermischt die Aussage einen heutigen Maßstab mit dem Sachurteil. Als gekennzeichnetes Werturteil im Schluss ist sie möglich."}, {"id": "f07", "fund": "Chronik, 11.11.1918", "text": "Mit der Abdankung des Kaisers am 9.11.1918 endete der Erste Weltkrieg.", "rueckfrage": "Wann endeten die Kämpfe? Schau in die Chronik. Achtung: Der Einleitungstext zu M11 setzt die Abdankung mit dem Kriegsende gleich – stimmt das?", "muster": "abdankung[^.;]{0,80}(ende|endete)[^.;]{0,30}(krieg|weltkrieg)"}], "satzanfaenge": {"einleitung": ["Ob man die Frauen als „Gewinnerinnen“ des Ersten Weltkriegs bezeichnen kann, hängt davon ab, ", "Unter einem Gewinn verstehe ich hier, dass ", "Ich vergleiche die Lage der Frauen dabei mit ", "Dafür prüfe ich folgende Bereiche: "], "nennen_dafuer": ["Beim Maßstab „{m}“ spricht für die Frauen als Gewinnerinnen, dass ", "Für einen Gewinn spricht beim Maßstab „{m}“, dass "], "nennen_dagegen": ["Beim Maßstab „{m}“ spricht gegen die Frauen als Gewinnerinnen, dass ", "Gegen einen Gewinn spricht beim Maßstab „{m}“, dass "], "anschluss": ["Hinzu kommt, dass ", "Außerdem ", "Noch schwerer wiegt, dass ", "Vor allem aber "], "erklaeren": ["Das ist ein Gewinn, weil ", "Das ist kein Gewinn, weil ", "Das liegt daran, dass ", "Denn "], "beleg": ["So schreibt ", "Das zeigt ", "Ein Beispiel dafür ist "], "frauen": ["Das gilt allerdings vor allem für ", "Das betraf nicht alle Frauen: ", "Das galt für alle Frauen, denn "], "dauer": ["Nach 1918 ", "Das blieb auch nach dem Krieg so, denn ", "Nach dem Krieg änderte sich das, denn ", "Ob das nach 1918 Bestand hatte, zeigt das Material nicht."], "einwand": ["Oft wird angenommen, dass ", "Man könnte einwenden, dass "], "antwort": ["Anders als oben beim Maßstab „{am}“ gilt hier, dass ", "Gegen das Argument zum Maßstab „{am}“ spricht, dass ", "Zwar ", "Schwerer als das Argument zum Maßstab „{am}“ wiegt, dass "], "ueberleitung_dafuer": ["Diesen Argumenten stehen jedoch gewichtige Gründe gegenüber. ", "Es gibt allerdings auch Gründe, die Frauen als Gewinnerinnen zu sehen. "], "ueberleitung_dagegen": ["Diesen Argumenten stehen jedoch gewichtige Gründe gegenüber. ", "Dagegen spricht aber einiges. "], "gewichtung": ["Am schwersten wiegt für mich der Maßstab „{m}“, weil ", "Entscheidend ist für mich der Maßstab „{m}“, denn "], "urteil": ["Insgesamt ", "Die Frauen waren deshalb nur ", "Ob Frauen gewannen, hing vor allem davon ab, "], "werturteil": ["Gemessen an heutigen Vorstellungen von Gleichberechtigung "]}, "beispiele": {"thema": "Beispiel an einem anderen Thema: „War die Reichsverfassung von 1871 demokratisch?“", "einleitung": "Ob man die Reichsverfassung von 1871 als demokratisch bezeichnen kann, hängt davon ab, was man unter Demokratie versteht. Ich messe sie an zwei Maßstäben: an der politischen Beteiligung der Bürger und an der Kontrolle der Regierung durch das Parlament. Dabei vergleiche ich sie mit den Möglichkeiten ihrer Zeit, nicht mit dem Grundgesetz.", "argument": {"nennen": "Gemessen an der Kontrolle der Regierung spricht gegen eine demokratische Verfassung, dass der Reichskanzler nicht vom Reichstag abhing.", "erklaeren": "Denn der Kaiser ernannte und entließ ihn; der Reichstag konnte ihn nicht abwählen und die Regierung damit nicht wirksam kontrollieren.", "beleg": "Ein Beispiel ist Bismarcks Entlassung 1890: Sie ging vom Kaiser aus, nicht vom Reichstag.", "frauen": "Das betraf alle Bürger, denn die ganze Reichsleitung war dem Kaiser verantwortlich.", "dauer": "Das änderte sich erst im Oktober 1918, als das Reich zur parlamentarischen Monarchie wurde."}, "gewichtung": "Am schwersten wiegt für mich die Kontrolle der Regierung, weil Wahlen wenig nützen, wenn das gewählte Parlament die Regierung nicht bestimmen kann.", "urteile": ["Skeptisch: Insgesamt war die Reichsverfassung nur in Teilen demokratisch. Das allgemeine Männerwahlrecht eröffnete breite Beteiligung; da der Reichstag die Regierung aber nicht kontrollieren konnte, überwogen die monarchischen Elemente.", "Vorsichtig positiv: Gemessen an ihrer Zeit war die Verfassung in einem Punkt fortschrittlich, im allgemeinen Männerwahlrecht zum Reichstag. Die Kontrolle der Regierung blieb aber beim Kaiser, deshalb war sie keine Demokratie im vollen Sinn."]}, "impulse": {"einleitung": ["Was müsste sich für Frauen verändert haben, damit man von einem „Gewinn“ sprechen kann?", "Hering (M23) und Guttmann (M24) kommen zu verschiedenen Ergebnissen. Woran misst Hering, woran Guttmann?", "Vergleichst du mit der Lage vor 1914, mit den Männern oder mit heute? Das Letzte wäre ein Werturteil."], "stoff": ["Gehe die Materialien einzeln durch: Was hat sich für Frauen verändert, was nicht?", "Lies M12 ab Z. 12: Für welche Frauen gilt Herings Befund?", "Schau in die Chronik: Wer verkündete das Frauenwahlrecht, und wann?"], "planen": ["Welche Befunde gehören zum selben Gedanken? Fasse sie zu einem Argument zusammen.", "Welches Argument überzeugt dich am meisten? Setze es ans Ende seiner Seite."], "schreiben": ["Hast du gesagt, warum das ein Gewinn ist (oder keiner) – nicht nur, dass es so war?", "Lies deinen Erklärsatz ohne den Nennsatz: Sagt er etwas Neues?", "Hering: Der Lohnabstand nahm ab. Krumeich: Die Löhne lagen weit unter denen der Männer. Beides stimmt. Gewinn im Vergleich wozu?"], "schluss": ["Welcher Maßstab entscheidet für dich – und warum gerade der?", "Wiegt ein Gewinn schwerer, der alle Frauen dauerhaft betraf, oder einer, der nur wenige für kurze Zeit betraf?", "Krumeich schreibt, die meisten Frauen hätten die Aufgaben der Hausfrau „gerne“ wieder aufgenommen (M12, Z. 62). Gewinn aus wessen Sicht – der Frauen von 1918 oder nach heutigem Maßstab?"]}, "checkliste": [{"id": "gewinn", "auto": "", "text": "Die Einleitung klärt, was „Gewinnerin“ heißen soll: gemessen woran, im Vergleich wozu?"}, {"id": "zahl", "auto": "zahl", "text": "Auf jeder Seite stehen mindestens zwei Argumente (besser drei)."}, {"id": "masstab", "auto": "masstab", "text": "Jedes Argument nennt seinen Maßstab."}, {"id": "erklaert", "auto": "erklaert", "text": "Jedes Argument wird erklärt, nicht nur genannt."}, {"id": "belege", "auto": "belege", "text": "Die Belege stammen aus mindestens zwei Materialien (M…, Z. …)."}, {"id": "querfragen", "auto": "querfragen", "text": "Bei jedem Argument steht, für welche Frauen es gilt und ob es nach 1918 Bestand hatte."}, {"id": "sprecher", "auto": "", "text": "Sprecher sind sauber zugeordnet: Quelle oder Darstellung, Historikerin oder Politiker."}, {"id": "gewichtung", "auto": "gewichtung", "text": "Der Schluss gewichtet: Welcher Maßstab wiegt am schwersten, und warum?"}, {"id": "urteil", "auto": "", "text": "Das Gesamturteil beantwortet die Frage und passt zu deinen Argumenten."}, {"id": "werturteil", "auto": "", "text": "Ein Werturteil (heutiger Maßstab) ist als solches gekennzeichnet und vom Sachurteil getrennt.", "operatoren": ["erörtern", "sich auseinandersetzen", "Stellung nehmen"]}], "inhalt": {"titel": "Inhalt: Was sagen die Materialien?", "hinweis": "Nicht jeder Punkt muss in deinen Text. Prüfe aber: Steht zu jedem Maßstab, den du verwendest, das Wichtigste (★) darin – auch das, was gegen deine Tendenz spricht? Ein Punkt zählt erst, wenn du ihn erklärst: Warum ist das ein Gewinn oder keiner, für welche Frauen, und wie lange?", "punkte": [{"id": "i01", "masstab": "arbeit", "kern": true, "text": "Mehr Arbeit und Aufstiegschancen, weil Männer eingezogen wurden – aber vor allem in den Kriegsindustrien (Maschinen, Metall); in Textil und Bekleidung arbeiteten 1918 weniger Frauen als 1914.", "karten": ["k01", "k25", "k26"]}, {"id": "i02", "masstab": "arbeit", "kern": true, "text": "Löhne: Hering sieht bessere Bezahlung und einen kleineren Abstand zu den Männern, Krumeich Arbeiterinnen als billige Arbeitskräfte mit Löhnen weit unter denen der Männer – die Darstellungen widersprechen sich.", "karten": ["k02", "k03", "k06", "k07"]}, {"id": "i03", "masstab": "arbeit", "text": "Führungsaufgaben bekamen Frauen mit Ausbildung oder Studium, nicht alle Frauen.", "karten": ["k05"]}, {"id": "i04", "masstab": "arbeit", "text": "Ab 1916 reichte der Lohn nicht mehr für Lebensmittel; viele Frauen standen täglich Schlange.", "karten": ["k08"]}, {"id": "i05", "masstab": "arbeit", "kern": true, "text": "Nach 1918: Viele Frauen verloren ihren Fabrikarbeitsplatz wieder; dauerhaft blieb der Aufstieg eines Teils in Angestellten- und Büroberufe.", "karten": ["k09", "k10", "k11"]}, {"id": "i06", "masstab": "rechte", "kern": true, "text": "Im Krieg hatten Frauen keine politische Mitbestimmung.", "karten": ["k14"]}, {"id": "i07", "masstab": "rechte", "text": "Die Parteien waren uneins: Der Sozialdemokrat Schulz forderte das Frauenwahlrecht, der Nationalliberale von Calker lehnte es ab.", "karten": ["k16", "k17"]}, {"id": "i08", "masstab": "rechte", "text": "Die Frauenverbände verlangten im Oktober 1918 das Wahlrecht – als Staatsbürgerinnen und nach jahrzehntelangem Kampf um Gleichberechtigung.", "karten": ["k20", "k21"]}, {"id": "i09", "masstab": "rechte", "kern": true, "text": "Das Wahlrecht kam nicht mit der Verfassungsänderung vom 28.10.1918, sondern erst durch den Rat der Volksbeauftragten (12.11.1918); am 19.1.1919 wählten Frauen zum ersten Mal reichsweit.", "karten": ["k22", "k23", "k24"]}, {"id": "i10", "masstab": "rolle", "text": "Der Staat reglementierte die Frauenarbeit; Frauen wurden zum Objekt staatlicher Interessen (Guttmann).", "karten": ["k15"]}, {"id": "i11", "masstab": "rolle", "kern": true, "text": "Das Frauenbild der Politiker änderte sich kaum: die Frau am Herd, der Mann im öffentlichen Leben; Staatssekretär Wallraf wollte die alten Verhältnisse wiederherstellen.", "karten": ["k18", "k19"]}, {"id": "i12", "masstab": "rolle", "text": "Am Arbeitsplatz arbeiteten Frauen seltener unter männlicher Leitung (Hering).", "karten": ["k04"]}, {"id": "i13", "masstab": "rolle", "kern": true, "text": "Die soziale Schicht entschied mehr als das Geschlecht: Bürgerliche Frauen übernahmen Steuerungsaufgaben in Vereinen, Arbeiterfrauen kaum (Krumeich).", "karten": ["k12", "k13"]}]}, "wortziel": [500, 600], "querfragen": [{"id": "frauen", "titel": "Für welche Frauen?", "offen": "für welche Frauen es gilt", "kurz": "für wen", "erkennung": ["bürgerlich", "arbeiterin", "arbeiterfrau", "qualifiz", "ausbildung", "studium", "schicht", "alle frauen", "mittelschicht", "angestellt", "soldatenfrau", "mädchen vom lande", "für frauen mit", "nur wenige frauen", "die meisten frauen", "viele frauen", "einige frauen", "ein teil der frauen", "einem teil der frauen"]}, {"id": "dauer", "titel": "Nach 1918?", "offen": "ob es nach 1918 Bestand hatte", "kurz": "wie lange", "erkennung": ["1918", "1919", "nach dem krieg", "nach kriegsende", "bei kriegsende", "waffenstillstand", "dauerhaft", "seither", "bis heute", "vorübergehend", "kurzfristig", "auf dauer", "nach 1918"]}], "texte": {"masstab_frage": "Woran misst du „Gewinn“?", "begriff_klaeren": "Kläre, was „Gewinnerin“ heißen soll.", "pruefpunkt_begriff": "„Gewinnerin“ ist geklärt: gemessen woran, im Vergleich wozu?", "frage_aufgreifen": {"muster": "gewinn", "hinweis": "Greife die Frage auf: Waren die Frauen „Gewinnerinnen“?"}, "vergleich_frage": "Womit vergleichst du die Lage der Frauen? Mehrfachwahl möglich.", "tendenz": {"ja": "eher Gewinnerinnen", "nein": "eher keine Gewinnerinnen", "diff": "differenziert (z. B. je nach Gruppe von Frauen)"}, "stoff_frage": "Was spricht dafür, die Frauen als Gewinnerinnen zu sehen, was dagegen?", "stoff_prueffragen": ["Für welche Frauen gilt das?", "Wer sagt das: eine Quelle von damals oder eine Historikerin, ein Historiker von heute?"], "erklaeren_frage": "Warum ist das ein Gewinn – oder keiner?", "fundstelle_beispiel": "(M23, Z. 9–11) oder (Chronik)", "urteil_frage": "Waren die Frauen „Gewinnerinnen“ – für wen, worin, wie lange?", "urteil_wahl": {"ja": "eher Gewinnerinnen", "nein": "eher keine Gewinnerinnen", "diff": "nur für bestimmte Frauen oder Bereiche"}, "werturteil_hilfe": "Wenn du die Lage der Frauen auch nach heutigen Maßstäben bewerten willst: Kennzeichne das und nenne den Wertmaßstab.", "schluss_hinweise": [{"muster": "gleichberechtig", "verneint": true, "text": "Meinst du Gleichberechtigung so, wie die Frauenverbände sie 1918 forderten (M11), oder nach heutigem Verständnis? Das Zweite ist ein Werturteil: Trenne es vom Sachurteil (unten)."}]}};
+
+// ============================================================ Kern
+// Der Kern enthält, was jede Aufgabenart braucht: Operatoren, Helfer, Speicher, Start (Schritt 0), Überarbeiten
+// (letzter Schritt), Druck, Datei, Kopieren und die Ereignisse. Was nur zu einem Ablauf gehört (Schritte dazwischen,
+// Zustand, Sperren, Hinweise), steht in ablauf_<name>.js. Der Bau setzt genau einen Ablauf ein, und zwar unten nach
+// den Grundlagen. Den Vertrag, also welche Namen ein Ablauf festlegen muss, beschreibt der Kopf von ablauf_urteilen.js.
+
+// ============================================================ Grundlagen
+// Operatoren (Niedersachsen, Geschichte): Ablauf, Nomen für den Druckkopf, Definition nach der Operatorenliste
+// (Spalte „gefordert“). Dieselbe Tabelle steht in build_writinglab.py; test/kern_test.js gleicht beide ab.
+// Den SuS wird der Operator gezeigt, nie der Name des Ablaufs.
+// Zusatz bei urteilen: werturteil "frei" = freiwilliger Absatz, "aus" = nur Sachurteil, "pflicht" = eigenes Werturteil mit offengelegtem Wertmaßstab.
+// Zusatz bei vergleichen: gewichtung "pflicht" = zum Ergebnis eine Gewichtung (gegenüberstellen).
+const OPERATOREN = {
+  "erörtern": { ablauf: "urteilen", nomen: "Erörterung", werturteil: "frei",
+    definition: "zu einer vorgegebenen Problemstellung eine reflektierte, abwägende Auseinandersetzung führen und zu einem begründeten Sach- und/oder Werturteil kommen" },
+  "sich auseinandersetzen": { ablauf: "urteilen", nomen: "Auseinandersetzung", werturteil: "frei",
+    definition: "zu einem Sachverhalt, einem Konzept, einer Problemstellung oder einer These usw. eine Argumentation entwickeln, die zu einem begründeten Sach- und/oder Werturteil führt" },
+  "beurteilen": { ablauf: "urteilen", nomen: "Beurteilung", werturteil: "aus",
+    definition: "den Stellenwert von Sachverhalten oder Prozessen in einem Zusammenhang bestimmen, um kriterienorientiert zu einem begründeten Sachurteil zu gelangen" },
+  "Stellung nehmen": { ablauf: "urteilen", nomen: "Stellungnahme", werturteil: "pflicht",
+    definition: "Beurteilung mit zusätzlicher Reflexion individueller, sachbezogener und/oder politischer Wertmaßstäbe, die Pluralität gewährleisten und zu einem begründeten eigenen Werturteil führt",
+    satzanfaenge: ["Mein Wertmaßstab ist dabei ", "Mit einem anderen Wertmaßstab käme man zu einem anderen Urteil: "] },
+  "überprüfen": { ablauf: "urteilen", nomen: "Überprüfung", werturteil: "aus",
+    definition: "Inhalte, Sachverhalte, Vermutungen oder Hypothesen auf der Grundlage eigener Kenntnisse oder mithilfe zusätzlicher Materialien auf ihre sachliche Richtigkeit bzw. auf ihre innere Logik hin untersuchen" },
+  "zusammenfassen": { ablauf: "zusammenfassen", nomen: "Zusammenfassung",
+    definition: "Sachverhalte auf wesentliche Aspekte reduzieren und sprachlich distanziert, unkommentiert und strukturiert wiedergeben" },
+  "wiedergeben": { ablauf: "zusammenfassen", nomen: "Wiedergabe",
+    definition: "Kenntnisse (Sachverhalte, Fachbegriffe, Daten, Fakten, Modelle) und/oder (Teil-)Aussagen mit eigenen Worten sprachlich distanziert, unkommentiert und strukturiert darstellen" },
+  "vergleichen": { ablauf: "vergleichen", nomen: "Vergleich",
+    definition: "Gemeinsamkeiten, Ähnlichkeiten und Unterschiede von Sachverhalten kriterienorientiert darlegen" },
+  "gegenüberstellen": { ablauf: "vergleichen", nomen: "Gegenüberstellung", gewichtung: "pflicht",
+    definition: "Sachverhalte, Aussagen oder Materialien kontrastierend darstellen und gewichten" },
+  "analysieren": { ablauf: "analysieren", nomen: "Analyse",
+    definition: "Materialien, Sachverhalte oder Räume beschreiben, kriterienorientiert oder aspektgeleitet erschließen und strukturiert darstellen" },
+  "herausarbeiten": { ablauf: "analysieren", nomen: "Herausarbeitung",
+    definition: "Materialien auf bestimmte, explizit nicht unbedingt genannte Sachverhalte hin untersuchen und Zusammenhänge zwischen den Sachverhalten herstellen" },
+  "charakterisieren": { ablauf: "analysieren", nomen: "Charakterisierung",
+    definition: "Sachverhalte in ihren Eigenarten beschreiben, typische Merkmale kennzeichnen und diese dann gegebenenfalls unter einem oder mehreren bestimmten Gesichtspunkten zusammenführen" },
+  "nachweisen": { ablauf: "analysieren", nomen: "Nachweis",
+    definition: "Materialien auf Bekanntes hin untersuchen und belegen" },
+  "erläutern": { ablauf: "erlaeutern", nomen: "Erläuterung",
+    definition: "Sachverhalte erklären und in ihren komplexen Beziehungen an Beispielen und/oder Theorien verdeutlichen (auf Grundlage von Kenntnissen bzw. Materialanalyse)" },
+  "erklären": { ablauf: "erlaeutern", nomen: "Erklärung",
+    definition: "Sachverhalte so darstellen – gegebenenfalls mit Theorien und Modellen –, dass Bedingungen, Ursachen, Gesetzmäßigkeiten und/oder Funktionszusammenhänge verständlich werden" },
+  "einordnen": { ablauf: "erlaeutern", nomen: "Einordnung",
+    definition: "begründet eine Position/Material zuordnen oder einen Sachverhalt begründet in einen Zusammenhang stellen" },
+};
+// Der Bau lässt nur Operatoren zu, deren Ablauf eingesetzt ist; die Rückfallstufe greift nur bei einer von Hand gebauten Seite.
+const OP_NAME = OPERATOREN[THEMA.operator] ? THEMA.operator : Object.keys(OPERATOREN)[0];
+const OP = OPERATOREN[OP_NAME];
+const TX = THEMA.texte || {};
+const CHECKLISTE = THEMA.checkliste.filter(c => !c.operatoren || c.operatoren.indexOf(OP_NAME) >= 0);
+// Gespeicherte Stände ohne Feld „ablauf“ stammen aus der Zeit, als es nur diesen Ablauf gab
+const ALTER_ABLAUF = "urteilen";
+function ohneFrage(t){ const s = String(t || "").replace(/\?\s*$/, ""); return s.charAt(0).toLowerCase() + s.slice(1); }
+function reEsc(s){ return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+function undListe(l){ return l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " und " + l[l.length - 1]; }
+const ZAHLWORT = ["Kein", "Ein", "Zwei", "Drei", "Vier", "Fünf", "Sechs", "Sieben", "Acht"];
+try { document.title = "Writing Lab · " + THEMA.titel; } catch (e) {}
+
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+const WORT = /[A-Za-z0-9ÄÖÜäöüßÀ-ÖØ-öø-ÿ]+(?:-[A-Za-z0-9ÄÖÜäöüßÀ-ÖØ-öø-ÿ]+)*/g;
+function woerter(t){ return (String(t || "").match(WORT) || []).length; }
+function wortListe(t){ return (String(t || "").toLowerCase().match(WORT) || []); }
+function str(x, max){ return typeof x === "string" ? x.slice(0, max || 20000) : ""; }
+function stamm(w){ return w.toLowerCase().slice(0, 5); }
+// id aus einem gespeicherten Stand: nur Buchstaben, Ziffern, _ und -, sonst leer
+function nurId(x){ return (typeof x === "string" && /^[A-Za-z0-9_-]{1,40}$/.test(x)) ? x : ""; }
+// Hebt den Zähler über alle vergebenen ids (b3, a12 …), damit nichts doppelt vergeben wird
+function zaehlerHeben(n, liste){ liste.forEach(x => { const m = /(\d+)$/.exec(x.id); if (m) n.zaehler = Math.max(n.zaehler, +m[1]); }); }
+function inhaltsWoerter(t){ return wortListe(t).filter(w => w.length > 3).map(stamm); }
+function aehnlich(a, b){
+  const x = inhaltsWoerter(a), y = inhaltsWoerter(b);
+  if (x.length < 2 || y.length < 2) return false;
+  const sx = new Set(x), sy = new Set(y); let gemein = 0; sx.forEach(w => { if (sy.has(w)) gemein++; });
+  return gemein / Math.min(sx.size, sy.size) >= 0.7;
+}
+
+// ============================================================ Textmuster
+const FREMD_BUCHSTABE = "A-Za-zÄÖÜäöüß";
+function wortRegex(liste){ return new RegExp(`(^|[^${FREMD_BUCHSTABE}])(${liste.join("|")})(?![${FREMD_BUCHSTABE}])`, "i"); }
+const VERNEINT = wortRegex(["nicht", "kein", "keine", "keinen", "keiner", "keinem", "nie", "niemals"]);
+// Satzgrenzen. Abkürzungen („z. B.“, „Z. 3“, „S. 51“, „usw.“) und Tagesdaten („am 4. Mai“) beenden keinen Satz:
+// Ihre Punkte werden vor dem Trennen durch einen Platzhalter ersetzt und danach zurückgesetzt.
+const ABKUERZUNG = new RegExp(`(^|[^${FREMD_BUCHSTABE}])(z\\.\\s?B|z\\.\\s?T|d\\.\\s?h|u\\.\\s?a|v\\.\\s?a|o\\.\\s?Ä|s\\.\\s?o|s\\.\\s?u|u\\.\\s?U|v\\.\\s?Chr|n\\.\\s?Chr|Z|S|Nr|Abs|Anm|bzw|ca|vgl|usw|etc|Jh|Jhd|Hrsg|Mio|Mrd|ff|f|Dr|Prof|St)\\.`, "g");
+const TAGESDATUM = /(\d{1,2})\.(?=\s+(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|Jahrhundert|Jh))/g;
+function saetze(t){
+  const s = String(t || "").replace(ABKUERZUNG, (x, vor, abk) => vor + abk.replace(/\./g, "\u2024") + "\u2024").replace(TAGESDATUM, "$1\u2024");
+  return s.replace(/([.!?;])\s+/g, "$1\n").split(/\n+/).map(x => x.replace(/\u2024/g, "."));
+}
+function fallenTreffer(text){
+  return THEMA.fallen.filter(f => f.muster && saetze(text).some(s => new RegExp(f.muster, "i").test(s) && !VERNEINT.test(s)));
+}
+// Materialien ohne Nummer (z. B. eine Zeittafel) werden über ihren Namen erkannt
+const MAT_NAMEN = THEMA.materialien.map(m => m.id).filter(id => !/^M\s?\d+$/i.test(id));
+const MAT_BEISPIEL = (THEMA.materialien.find(m => /^M\s?\d+$/i.test(m.id)) || THEMA.materialien[0] || { id: "M1" }).id;
+function materialien(t){
+  const m = new Set(); (String(t).match(/\bM\s?\d{1,3}\b/g) || []).forEach(x => m.add(x.replace(/\s/g, "")));
+  MAT_NAMEN.forEach(n => { if (new RegExp(reEsc(n), "i").test(t)) m.add(n); });
+  return m;
+}
+function hatFundstelle(t){ return /\bM\s?\d{1,3}\b/i.test(t) || MAT_NAMEN.some(n => new RegExp(reEsc(n), "i").test(t)); }
+
+// ============================================================ Bausteine der Darstellung
+// {m} und {am} in Satzanfängen: Name des Bezugs (bei urteilen der Maßstab), den der Ablauf über bezugName(id) liefert
+function satzanfangText(x, m, am){ return x.split("{m}").join(bezugName(m) || "…").split("{am}").join(bezugName(am) || "…"); }
+function satzanfaenge(liste, ziel, m, am){
+  if (!S.hilfen) return "";
+  const t = THEMA.satzanfaenge[liste] || [];
+  return `<div class="satzanfaenge hilfe"><span class="kicker">Satzanfänge</span>` +
+    t.map((x, i) => `<button type="button" data-aktion="satzanfang" data-liste="${esc(liste)}" data-i="${i}" data-ziel="${esc(ziel)}"${m ? ` data-m="${esc(m)}"` : ""}${am ? ` data-am="${esc(am)}"` : ""}>${esc(satzanfangText(x, m, am).trim())}${/[.!?]\s*$/.test(x) ? "" : " …"}</button>`).join("") + `</div>`;
+}
+// Wörter ohne eingefügte Satzanfänge: Nur eigene Gedanken zählen für „vollständig“
+function ohneSatzanfaenge(t){
+  let s = String(t || "").replace(/\s+/g, " ");
+  const namen = bezugNamen().filter(Boolean).concat(["…"]);
+  Object.keys(THEMA.satzanfaenge).forEach(k => THEMA.satzanfaenge[k].forEach(x => {
+    if (/[.!?]\s*$/.test(x)) return; // ganze Sätze sind eine Antwort
+    let var_ = [x];
+    ["{m}", "{am}"].forEach(ph => { if (x.indexOf(ph) >= 0) var_ = [].concat.apply([], var_.map(v => namen.map(n => v.split(ph).join(n)))); });
+    var_.forEach(v => { v = v.replace(/\s+/g, " ").trim(); if (v && s.indexOf(v) >= 0) s = s.split(v).join(" "); });
+  }));
+  return s;
+}
+function eigeneWoerter(t){ return woerter(ohneSatzanfaenge(t)); }
+function impulse(schluessel){
+  if (!S.hilfen) return "";
+  const liste = THEMA.impulse[schluessel] || [], n = S.impulse[schluessel] || 0;
+  return `<div class="impulse hilfe"><span class="kicker">Denkanstöße</span>` +
+    (n ? `<ol>${liste.slice(0, n).map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : "") +
+    (n < liste.length ? `<button type="button" class="btn klein leise-btn" data-aktion="impuls" data-k="${esc(schluessel)}">${n ? "Noch ein Denkanstoß" : "Denkanstoß zeigen"}</button>` : "") + `</div>`;
+}
+function hinweisListe(h){ return h.map(x => `<li>${esc(x)}</li>`).join(""); }
+function speicherWarnung(){ return speicherOk ? "" : `<p class="hinweis speicherwarnung">Dieser Browser speichert deinen Text nicht (z. B. privates Fenster). Lade die Seite nicht neu und sichere deinen Stand zwischendurch über „Sichern“ oben als Datei oder kopiere den Text.</p>`; }
+
+// ---------------------------------------------------------- Befundkarten des Themas
+function prng(seed){ let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+// Karten tragen ihren Bezug als „bezug“ (neue Abläufe) oder „masstab“ (urteilen)
+function kartenSchluessel(k){ return /^f/.test(k.id) ? "falle" : (k.bezug || k.masstab || "quer"); }
+// Zufallsfolge, in der nie zwei Karten desselben Bezugs (oder zwei Fallen) nebeneinanderstehen
+function mischen(liste, seed){
+  const r = prng(seed), rest = liste.slice();
+  for (let i = rest.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); const t = rest[i]; rest[i] = rest[j]; rest[j] = t; }
+  const machbar = (menge, letzter) => {
+    const z = {}; menge.forEach(k => { const s = kartenSchluessel(k); z[s] = (z[s] || 0) + 1; });
+    const n = menge.length;
+    return Object.keys(z).every(s => z[s] <= (s === letzter ? Math.floor(n / 2) : Math.ceil(n / 2)));
+  };
+  const out = []; let letzter = null;
+  while (rest.length){
+    let i = rest.findIndex((k, j) => kartenSchluessel(k) !== letzter && machbar(rest.filter((_, x) => x !== j), kartenSchluessel(k)));
+    if (i < 0) i = 0; // nicht lösbar: dann eben nicht ganz frei von Blöcken
+    letzter = kartenSchluessel(rest[i]); out.push(rest.splice(i, 1)[0]);
+  }
+  return out;
+}
+function karteNach(id){ return THEMA.karten.find(k => k.id === id) || THEMA.fallen.find(k => k.id === id) || null; }
+function istFalle(id){ return !!THEMA.fallen.find(k => k.id === id); }
+// Kartenfeld (nur mit Hilfen und eingeschalteten Karten); uebernommen = { Karten-id: true }, Knöpfe liefert der Ablauf
+function kartenfeld(uebernommen){
+  return S.hilfen && S.karten ? `<div class="kartenfeld">` + mischen(THEMA.karten.concat(THEMA.fallen), S.seed).map(k =>
+    `<div class="stoffkarte${uebernommen[k.id] ? " genommen" : ""}" data-karte="${esc(k.id)}"><p>${esc(k.text)}</p>${k.fund ? `<span class="fund">${esc(k.fund)}</span>` : ""}
+      ${uebernommen[k.id] ? `<span class="status ok">übernommen</span>` : `<div class="kartenknoepfe">${kartenKnoepfe(k)}</div>`}</div>`).join("") + `</div>` : "";
+}
+
+// Darstellung je Schritt: RENDER[0] (Start) und RENDER[letzter] (Überarbeiten) stehen im Kern, die übrigen im Ablauf
+const RENDER = [];
+
+// ============================================================ Ablauf „urteilen“
+// Operatoren: erörtern, sich auseinandersetzen, beurteilen, Stellung nehmen, überprüfen (Zuordnung: OPERATOREN im Kern).
+// Schritte: 0 Start · 1 Frage klären · 2 Stoff sammeln · 3 Argumente planen · 4 und 5 die beiden Seiten schreiben ·
+// 6 Schluss · 7 Überarbeiten. Start und Überarbeiten stehen im Kern.
+//
+// ------------------------------------------------------------ Vertrag zwischen Kern und Ablauf
+// Der Bau (build_writinglab.py) setzt genau eine Ablaufdatei in die Vorlage ein, nach den Grundlagen des Kerns und vor
+// Zustand, Speicher und Ereignissen. Alles läuft in einem Skript: Was der Ablauf auf oberster Ebene festlegt, ist global.
+// Jeder Ablauf muss diese Namen festlegen (der Bau prüft das per Regex; Deklaration am Zeilenanfang):
+//
+//   Konstanten
+//     ABLAUF_NAME                  "urteilen"; gleich dem Dateinamen ablauf_<name>.js und dem Feld „ablauf“ in OPERATOREN
+//     SCHRITT_ZAHL                 Zahl der Schritte mit Start (0) und Überarbeiten (SCHRITT_ZAHL − 1)
+//   Schritte
+//     RENDER[1] … RENDER[SCHRITT_ZAHL − 2] = function () → HTML    die Schritte zwischen Start und Überarbeiten
+//     ablaufSchrittName(n) → Text  Name der Schritte 1 … SCHRITT_ZAHL − 2 (Kopf, Schrittleiste)
+//     vorgehen() → [HTML]          Startseite, „So gehst du vor“: je Schritt 1 … SCHRITT_ZAHL − 2 ein Eintrag (escapet);
+//                                  den letzten Punkt (Überarbeiten und Abgabe) setzt der Kern
+//     begonnen() → wahr/falsch     Startseite: „Weiterschreiben“ und „Neu beginnen“ statt „Los geht’s“
+//     sperreNach(k) → Text         "" = frei; sonst der Grund, warum es nach Schritt k nicht weitergeht
+//   Zustand
+//     zustandNeu() → Objekt        die Felder des Ablaufs in einem neuen Stand (der Kern ergänzt v, ablauf, kennung,
+//                                  schritt, hilfen, karten, seed, haken, endfassung, impulse, zaehler, zeit)
+//     zustandNormalisieren(o, n)   übernimmt die Felder des Ablaufs geprüft aus dem gelesenen Stand o in den neuen
+//                                  Stand n und hebt n.zaehler über die vergebenen ids (Helfer zaehlerHeben)
+//     hatInhalt() → wahr/falsch    gibt es etwas, das beim Laden einer Datei verloren ginge?
+//   Text und Überarbeiten
+//     gesamttext() → { absaetze: [{ rolle, teile: [{ rolle, text }] }] }   der Text aus den Bausteinen, in Reihenfolge
+//     legende() → HTML             Farblegende über dem Gesamttext (die Rollen-Klassen stehen im CSS des Kerns)
+//     farbenHinweis() → Text       Satz unter dem Gesamttext, was eine fehlende Farbe heißt; "" = keiner. Nur wo jeder
+//                                  Absatz aus Teilen mit eigener Farbe besteht (hier: nennen, erklären, Beleg …)
+//     hinweiseGesamt() → [Text]    Hinweise beim Überarbeiten
+//     autoPruefungen() → { schlüssel: () → wahr/falsch }   die Prüfpunkte der Checkliste mit „auto“; die Schlüssel
+//                                  müssen AUTO[ablauf] in build_writinglab.py entsprechen (test/kern_test.js)
+//   Satzanfänge und Karten
+//     bezugName(id) → Text         setzt {m} und {am} in Satzanfängen ein (hier: der Name des Maßstabs)
+//     bezugNamen() → [Text]        alle Namen, die für {m}/{am} stehen können (zum Abziehen eingefügter Satzanfänge)
+//     kartenKnoepfe(k) → HTML      Knöpfe unter einer Befundkarte im Kartenfeld des Kerns (kartenfeld)
+//   Ereignisse (der Kern verteilt sie)
+//     FELD_ABLAUF   { "data-…": (el, wert) → }   Texteingaben außer data-feld (das setzt der Kern selbst)
+//     AENDERUNG_ABLAUF { wert von data-wahl: el → }  Auswahl; der Kern speichert und zeichnet danach neu
+//     aenderungAblauf(el) → wahr/falsch   übrige change-Ereignisse (Radios, Häkchen); wahr = erledigt, samt speichern und neu zeichnen
+//     AKTION_ABLAUF { wert von data-aktion: el → }   Knöpfe des Ablaufs (keine Namen aus AKTION_KERN)
+//     LIVE_ABLAUF   { wert von data-live: el → HTML }   Live-Teile, die beim Tippen neu gesetzt werden (keine aus LIVE_KERN)
+//
+// Der Kern stellt dafür bereit: THEMA, OP_NAME, OP, TX, CHECKLISTE, RENDER, S, speichern(), render(), neueId(p),
+// esc, woerter, wortListe, str, stamm, nurId, zaehlerHeben, inhaltsWoerter, aehnlich, wortRegex, VERNEINT, saetze,
+// fallenTreffer, materialien, hatFundstelle, MAT_BEISPIEL, satzanfaenge, ohneSatzanfaenge, eigeneWoerter, impulse,
+// hinweisListe, speicherWarnung, mischen, karteNach, istFalle, kartenfeld, klartext, ohneFrage, reEsc, undListe, ZAHLWORT.
+// Zum Zeitpunkt, an dem diese Datei läuft, gibt es S noch nicht: Auf oberster Ebene nur Konstanten und Funktionen.
+// Ein Ablauf speichert unter writinglab_<kennung>_<ablauf>_s1; urteilen behält writinglab_<kennung>_s1 bzw. „speicher“.
+
+const ABLAUF_NAME = "urteilen";
+const SCHRITT_ZAHL = 8;
+
+const QF = THEMA.querfragen || [];   // Querfragen: je ein eigenes Feld unter jedem Argument (z. B. „Für wen?“, „Wie lange?“)
+const QIDS = QF.map(q => q.id);
+if (OP.satzanfaenge) THEMA.satzanfaenge.werturteil = (THEMA.satzanfaenge.werturteil || []).concat(OP.satzanfaenge);
+if (OP.werturteil === "pflicht" && !CHECKLISTE.some(c => c.auto === "werturteil"))
+  CHECKLISTE.push({ id: "op-werturteil", auto: "werturteil", text: "Dein eigenes Werturteil steht als eigener Absatz, nennt seinen Wertmaßstab und zeigt, dass man auch anders urteilen kann." });
+const SEITEN = ["dafuer", "dagegen"];
+const TEILE = ["nennen", "erklaeren", "beleg"].concat(QIDS, ["einwandText"]);
+
+// ============================================================ Zustand
+function zustandNeu(){
+  return { masstaebe: THEMA.masstaebe.map(m => ({ id: m.id, name: m.name })), vergleich: {}, tendenz: "", zuerst: "",
+    einleitung: "", befunde: [], argumente: [], ueberleitung: "",
+    schluss: { masstab: "", gewichtung: "", urteil: "", werturteil: "", wahl: "" } };
+}
+function zustandNormalisieren(o, n){
+  const id = nurId;
+  if (Array.isArray(o.masstaebe)) n.masstaebe = o.masstaebe.filter(m => m && id(m.id)).slice(0, 12).map(m => ({ id: id(m.id), name: str(m.name, 120) }));
+  if (o.vergleich && typeof o.vergleich === "object") THEMA.vergleiche.forEach(v => { if (o.vergleich[v.id] === true) n.vergleich[v.id] = true; });
+  n.tendenz = ["", "ja", "nein", "diff"].indexOf(o.tendenz) >= 0 ? o.tendenz : "";
+  n.zuerst = ["", "dafuer", "dagegen"].indexOf(o.zuerst) >= 0 ? o.zuerst : "";
+  n.einleitung = str(o.einleitung); n.ueberleitung = str(o.ueberleitung);
+  if (Array.isArray(o.befunde)) n.befunde = o.befunde.filter(b => b && id(b.id)).slice(0, 200).map(b => ({
+    id: id(b.id), text: str(b.text, 2000), fund: str(b.fund, 200), seite: ["dafuer", "dagegen", "haelt"].indexOf(b.seite) >= 0 ? b.seite : "dafuer",
+    masstab: id(b.masstab), karte: id(b.karte) }));
+  if (Array.isArray(o.argumente)) n.argumente = o.argumente.filter(a => a && id(a.id)).slice(0, 40).map(a => {
+    const r = { id: id(a.id), seite: SEITEN.indexOf(a.seite) >= 0 ? a.seite : "dafuer", masstab: id(a.masstab), kern: str(a.kern, 500),
+      befunde: Array.isArray(a.befunde) ? a.befunde.map(id).filter(Boolean).slice(0, 40) : [], einwand: id(a.einwand), antwortAuf: id(a.antwortAuf) };
+    TEILE.forEach(t => { r[t] = str(a[t]); });
+    return r;
+  });
+  if (o.schluss && typeof o.schluss === "object") ["masstab", "gewichtung", "urteil", "werturteil"].forEach(k => { n.schluss[k] = k === "masstab" ? id(o.schluss[k]) : str(o.schluss[k]); });
+  if (o.schluss && ["", "ja", "nein", "diff"].indexOf(o.schluss.wahl) >= 0) n.schluss.wahl = o.schluss.wahl;
+  zaehlerHeben(n, n.befunde.concat(n.argumente));
+}
+function hatInhalt(){ return !!(S.einleitung.trim() || S.befunde.length || S.argumente.length || S.schluss.gewichtung.trim() || S.schluss.urteil.trim()); }
+function begonnen(){ return S.einleitung || S.befunde.length || S.argumente.length; }
+
+// ============================================================ Ableitungen
+function masstabName(id){ const m = S.masstaebe.find(x => x.id === id); return m ? m.name : ""; }
+function masstaebeGueltig(){ return S.masstaebe.filter(m => woerter(m.name) >= 1); }
+function bezugName(id){ return masstabName(id); }
+function bezugNamen(){ return S.masstaebe.map(m => m.name); }
+function seiten(){
+  if (S.tendenz === "ja") return ["dagegen", "dafuer"];
+  if (S.tendenz === "nein") return ["dafuer", "dagegen"];
+  if (S.tendenz === "diff" && S.zuerst === "dagegen") return ["dagegen", "dafuer"];
+  return ["dafuer", "dagegen"];
+}
+const SEITE_NAME = { dafuer: "dafür", dagegen: "dagegen", haelt: "hält nicht stand" };
+function seiteTitel(seite){ return seite === "dafuer" ? "Argumente dafür" : "Argumente dagegen"; }
+function ablaufSchrittName(n){
+  const s = seiten();
+  return [, "Frage klären", "Stoff sammeln", "Argumente planen", seiteTitel(s[0]), seiteTitel(s[1]), "Schluss"][n];
+}
+
+// Sperren: Bedingung nach Schritt k, bevor es zu k+1 geht
+function sperreNach(k){
+  if (k === 1 && masstaebeGueltig().length < 2) return "Lege mindestens zwei Maßstäbe fest: " + TX.masstab_frage;
+  if (k === 5 && (vollZahl("dafuer") < 2 || vollZahl("dagegen") < 2))
+    return `Auf jeder Seite brauchst du mindestens zwei vollständige Argumente (${["Maßstab", "nennen", "erklären"].concat(QF.map(q => ohneFrage(q.titel))).join(", ")}). Jetzt: dafür ${vollZahl("dafuer")}, dagegen ${vollZahl("dagegen")}.`;
+  if (k === 6 && (!masstabName(S.schluss.masstab) || eigeneWoerter(S.schluss.gewichtung) < 5 || eigeneWoerter(S.schluss.urteil) < 5))
+    return "Gewichte im Schluss: Wähle den Maßstab, der am schwersten wiegt, begründe ihn und schreib dein Gesamturteil.";
+  if (k === 6 && OP.werturteil === "pflicht" && eigeneWoerter(S.schluss.werturteil) < 5)
+    return `Der Operator „${OP_NAME}“ verlangt ein eigenes Werturteil: Schreib es im Schluss und nenne deinen Wertmaßstab.`;
+  return "";
+}
+
+// ============================================================ Hinweise
+// Wörter aus dem Auftrag zählen nicht als Nennung eines Maßstabs
+const FRAGE_STAEMME = new Set(wortListe(THEMA.auftrag).filter(w => w.length > 3).map(stamm));
+function erwaehntMasstab(text, name, id){
+  const t = " " + String(text || "").toLowerCase() + " ";
+  const nadeln = wortListe(name).filter(w => w.length > 3).map(w => FRAGE_STAEMME.has(stamm(w)) ? w : stamm(w));
+  const th = THEMA.masstaebe.find(m => m.id === id);
+  if (th && th.erkennung) th.erkennung.forEach(e => nadeln.push(String(e).toLowerCase()));
+  return nadeln.some(n => n && t.indexOf(n) >= 0);
+}
+function hinweiseEinleitung(){
+  const t = S.einleitung, h = [];
+  if (!t.trim()) return h;
+  if (/^\s*(in|laut|nach|bei)?\s*(m\s?\d{1,3}\b|dem material|der statistik|der quelle|den materialien)/i.test(t))
+    h.push(`Beginne nicht mit einem Materialreferat („In ${MAT_BEISPIEL} sieht man …“). Sag zuerst: ${TX.masstab_frage}`);
+  if (woerter(t) < 15) h.push("Deine Einleitung ist noch kurz. Wiederholt sie nur die Frage? " + TX.begriff_klaeren);
+  if (THEMA.vergleiche.length && !Object.keys(S.vergleich).length) h.push("Lege oben fest, womit du vergleichst: Im Vergleich wozu?");
+  if (TX.frage_aufgreifen && !new RegExp(TX.frage_aufgreifen.muster, "i").test(t)) h.push(TX.frage_aufgreifen.hinweis);
+  if (woerter(t) >= 15){
+    const fehlt = masstaebeGueltig().filter(m => !erwaehntMasstab(t, m.name, m.id)).map(m => m.name);
+    if (fehlt.length) h.push("Kündige deine Maßstäbe an. Noch nicht genannt: " + fehlt.join(", ") + ".");
+  }
+  return h;
+}
+
+// ============================================================ Darstellung
+function vorgehen(){
+  return [`Frage klären: ${esc(TX.masstab_frage)}${THEMA.vergleiche.length ? " Im Vergleich wozu?" : ""} Dann die Einleitung.`,
+    "Stoff sammeln: Was sagen die Materialien dafür und dagegen?",
+    "Argumente planen: je Seite zwei, besser drei.",
+    "Die Gegenseite schreiben – jedes Argument im Dreischritt: nennen, erklären, Beispiel oder Beleg.",
+    "Deine Seite schreiben, mit dem stärksten Argument zuletzt.",
+    OP.werturteil === "pflicht" ? "Schluss: gewichten, urteilen und dein eigenes Werturteil mit offenem Wertmaßstab." : OP.werturteil === "aus" ? "Schluss: gewichten und ein Sachurteil fällen." : "Schluss: gewichten und urteilen."];
+}
+RENDER[1] = function(){
+  const ms = S.masstaebe.map(m => `<div class="zeile"><input type="text" data-masstab="${esc(m.id)}" value="${esc(m.name)}" aria-label="Maßstab" autocomplete="off">
+      <button type="button" class="btn klein leise-btn" data-aktion="masstab-weg" data-id="${esc(m.id)}" aria-label="Maßstab ${esc(m.name)} entfernen">Entfernen</button></div>`).join("");
+  const vg = THEMA.vergleiche.map(v => `<label class="wahl"><input type="checkbox" data-vergleich="${esc(v.id)}"${S.vergleich[v.id] ? " checked" : ""}><span>${esc(v.text)}</span></label>` +
+      (S.vergleich[v.id] && v.hinweis ? `<p class="hinweis">${esc(v.hinweis)}</p>` : "")).join("");
+  const tend = [["ja", TX.tendenz.ja], ["nein", TX.tendenz.nein], ["diff", TX.tendenz.diff]]
+    .map(([v, t]) => `<label class="wahl"><input type="radio" name="tendenz" value="${v}"${S.tendenz === v ? " checked" : ""}><span>${esc(t)}</span></label>`).join("");
+  const zuerst = S.tendenz === "diff" ? `<p>Womit beginnst du? Was zuletzt steht, wirkt stärker.</p>` +
+    [["dafuer", "erst die Argumente dafür, dann dagegen"], ["dagegen", "erst die Argumente dagegen, dann dafür"]]
+      .map(([v, t]) => `<label class="wahl"><input type="radio" name="zuerst" value="${v}"${S.zuerst === v ? " checked" : ""}><span>${esc(t)}</span></label>`).join("") : "";
+  const s = seiten();
+  return `<h2>Schritt 1 · Frage klären</h2>${speicherWarnung()}
+    <section class="karte betont"><h3>Gemessen woran? Deine Maßstäbe</h3>
+      <p class="leise">${esc(TX.masstab_frage)} Ein Maßstab ist der Gesichtspunkt, an dem du dein Urteil festmachst. ${esc(ZAHLWORT[THEMA.masstaebe.length] || THEMA.masstaebe.length)} sind vorgeschlagen; du kannst sie umbenennen, löschen oder ergänzen.</p>
+      ${ms}<button type="button" class="btn klein" data-aktion="masstab-neu">+ Maßstab</button>
+      <p class="status" data-live="masstab-zahl"></p>${impulse("einleitung")}</section>
+    ${THEMA.vergleiche.length ? `<section class="karte"><h3>Im Vergleich wozu?</h3><p class="leise">${esc(TX.vergleich_frage || "Womit vergleichst du? Mehrfachwahl möglich.")}</p>${vg}</section>` : ""}
+    <section class="karte"><h3>Deine vorläufige Tendenz</h3>
+      <p class="leise">Sie legt die Reihenfolge fest: Zuerst schreibst du die Seite, die du schwächer findest, dann deine. Du kannst sie jederzeit ändern.</p>${tend}${zuerst}
+      ${S.tendenz ? `<p class="status">Reihenfolge: erst ${esc(SEITE_NAME[s[0]])}, dann ${esc(SEITE_NAME[s[1]])}.</p>` : ""}</section>
+    <section class="karte"><h3>Deine Einleitung</h3>
+      <div class="pruefpunkte"><strong>Prüfpunkte</strong><ul><li>Die Frage ist aufgegriffen.</li><li>${esc(TX.pruefpunkt_begriff)}</li><li>Deine Maßstäbe sind angekündigt.</li></ul></div>
+      ${satzanfaenge("einleitung", "einleitung")}
+      <textarea data-feld="einleitung" rows="6" aria-label="Einleitung">${esc(S.einleitung)}</textarea>
+      <p class="status" data-live="wortzahl" data-quelle="einleitung"></p>
+      <ul class="hinweise" data-live="hinweise-einleitung"></ul>
+      ${S.hilfen ? `<details class="beispiel hilfe"><summary>Beispiel ansehen</summary><p class="leise">${esc(THEMA.beispiele.thema)}</p><p>${esc(THEMA.beispiele.einleitung)}</p></details>` : ""}
+    </section>`;
+};
+// ---------------------------------------------------------- Schritt 2: Stoff sammeln
+function uebersicht(quelle){
+  const u = {}; S.masstaebe.forEach(m => { u[m.id] = { dafuer: 0, dagegen: 0 }; }); u[""] = { dafuer: 0, dagegen: 0 };
+  (quelle || S.befunde).forEach(b => { if (SEITEN.indexOf(b.seite) < 0) return; const k = masstabName(b.masstab) ? b.masstab : ""; u[k][b.seite] += 1; });
+  return u;
+}
+function uebersichtTabelle(quelle){
+  const u = uebersicht(quelle);
+  const zeilen = S.masstaebe.map(m => [m.name || "(ohne Namen)", u[m.id]]);
+  if (u[""].dafuer || u[""].dagegen) zeilen.push(["ohne Maßstab", u[""]]);
+  const zelle = n => n ? `<td class="zahl">${n}</td>` : `<td class="luecke" title="fehlt">–</td>`;
+  return `<table class="matrix"><thead><tr><th>Maßstab</th><th>dafür</th><th>dagegen</th></tr></thead><tbody>` +
+    zeilen.map(([n, z]) => `<tr><th scope="row">${esc(n)}</th>${zelle(z.dafuer)}${zelle(z.dagegen)}</tr>`).join("") + `</tbody></table>`;
+}
+function masstabOptionen(wert, leer){
+  return `<option value="">${esc(leer || "Maßstab wählen …")}</option>` + S.masstaebe.map(m => `<option value="${esc(m.id)}"${m.id === wert ? " selected" : ""}>${esc(m.name || "(ohne Namen)")}</option>`).join("");
+}
+function befundBox(b){
+  const k = b.karte ? karteNach(b.karte) : null, falle = k && istFalle(k.id);
+  let rueck = "";
+  if (falle && b.seite !== "haelt") rueck = `<p class="hinweis rot">Prüfe diese Aussage: Hält sie stand? ${esc(k.rueckfrage)} Wenn nicht, stelle sie auf „hält nicht stand“.</p>`;
+  if (falle && b.seite === "haelt") rueck = `<p class="hinweis gut">${esc(k.bestaetigung || "Richtig, diese Aussage hält nicht stand. Kannst du begründen, warum?")} ${esc(k.rueckfrage)}</p>`;
+  if (!falle && b.seite === "haelt") rueck = `<p class="hinweis">Warum hält dieser Befund nicht stand? Prüfe die Stelle${b.fund ? " " + esc(b.fund) : ""} noch einmal.</p>`;
+  const seiteWahl = ["dafuer", "dagegen", "haelt"].map(v => `<option value="${v}"${b.seite === v ? " selected" : ""}>${esc(SEITE_NAME[v])}</option>`).join("");
+  return `<div class="befund seite-${esc(b.seite)}" data-befund-box="${esc(b.id)}">
+    <textarea class="kurz" data-befund="${esc(b.id)}" data-teil="text" aria-label="Befund">${esc(b.text)}</textarea>
+    <div class="befund-zeile"><input type="text" data-befund="${esc(b.id)}" data-teil="fund" value="${esc(b.fund)}" placeholder="M…, Z. …" aria-label="Fundstelle" autocomplete="off">
+      <select data-wahl="befund-seite" data-id="${esc(b.id)}" aria-label="Seite">${seiteWahl}</select>
+      <select data-wahl="befund-masstab" data-id="${esc(b.id)}" aria-label="Maßstab">${masstabOptionen(b.masstab)}</select>
+      <button type="button" class="btn klein leise-btn" data-aktion="befund-weg" data-id="${esc(b.id)}">Löschen</button></div>${rueck}</div>`;
+}
+function kartenKnoepfe(k){ return ["dafuer", "dagegen", "haelt"].map(v => `<button type="button" class="btn klein" data-aktion="karte" data-id="${esc(k.id)}" data-seite="${v}">${esc(SEITE_NAME[v])}</button>`).join(""); }
+RENDER[2] = function(){
+  const uebernommen = {}; S.befunde.forEach(b => { if (b.karte) uebernommen[b.karte] = true; });
+  const karten = kartenfeld(uebernommen);
+  return `<h2>Schritt 2 · Stoff sammeln</h2>${speicherWarnung()}
+    <p>Sammle Befunde aus den Materialien: ${esc(TX.stoff_frage)} Und was hält einer Prüfung nicht stand? Notiere zu jedem Befund die Fundstelle.</p>
+    <div class="pruefpunkte"><strong>Prüffrage zu jedem Befund</strong><ul>${(TX.stoff_prueffragen || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+    <section class="karte"><h3>Deine Befunde</h3>${S.befunde.map(befundBox).join("") || `<p class="leise">Noch keine Befunde.</p>`}
+      <button type="button" class="btn klein" data-aktion="befund-neu">+ eigener Befund</button></section>
+    <section class="karte"><h3>Übersicht</h3><p class="leise">Wo fehlt dir noch eine Seite?</p><div data-live="uebersicht"></div></section>
+    ${S.hilfen ? `<section class="karte hilfe"><h3>Hilfe: Befundkarten aus den Materialien</h3>
+      <p class="leise">Die Karten sind gemischt. Ordne jede selbst zu – manche Aussagen halten einer Prüfung nicht stand. Prüfe jede Karte am Material, bevor du sie übernimmst.</p>
+      <button type="button" class="btn klein" data-aktion="karten">${S.karten ? "Karten ausblenden" : "Karten zeigen"}</button>${karten}</section>` : ""}
+    ${impulse("stoff")}`;
+};
+
+// ---------------------------------------------------------- Schritt 3: Argumente planen
+function argumenteDer(seite){ return S.argumente.filter(a => a.seite === seite); }
+function hinweisePlan(a){
+  const h = [];
+  if (!masstabName(a.masstab)) h.push("Maßstab fehlt: Zu welchem Maßstab gehört dieses Argument?");
+  if (!a.kern.trim()) h.push("Notiere in Stichworten, was das Argument sagt.");
+  const andere = argumenteDer(a.seite).filter(b => b.id !== a.id);
+  const nr = andere.findIndex(b => aehnlich(a.kern, b.kern) || (a.befunde.length && a.befunde.join() === b.befunde.join()));
+  if (nr >= 0){ const b = andere[nr]; h.push(`Dieses Argument ähnelt Argument ${argumenteDer(a.seite).indexOf(b) + 1}. Fasse beide zusammen oder mach den Unterschied deutlich.`); }
+  return h;
+}
+function neuesArgument(seite){
+  const a = { id: neueId("a"), seite, masstab: "", kern: "", befunde: [], nennen: "", erklaeren: "", beleg: "", einwand: "", einwandText: "", antwortAuf: "" };
+  QIDS.forEach(q => { a[q] = ""; });
+  return a;
+}
+function zaehlerText(seite){ const n = argumenteDer(seite).length; return `<span class="zahl">${n} von 3</span> ${n < 2 ? "· mindestens zwei" : n < 3 ? "· ein drittes macht die Seite stärker" : "· vollständig"}`; }
+RENDER[3] = function(){
+  const block = seite => {
+    const liste = argumenteDer(seite), befunde = S.befunde.filter(b => b.seite === seite);
+    return `<section class="karte" data-seite-block="${seite}"><h3>${esc(seiteTitel(seite))}</h3><p class="status" data-live="zaehler" data-seite="${seite}"></p>
+      ${liste.map((a, i) => `<div class="plan">
+        <div class="plan-kopf"><span class="kicker">Argument ${i + 1}</span><span class="plan-knoepfe">
+          <button type="button" class="btn klein leise-btn" data-aktion="arg-hoch" data-id="${esc(a.id)}" aria-label="nach oben"${i ? "" : " disabled"}>↑</button>
+          <button type="button" class="btn klein leise-btn" data-aktion="arg-runter" data-id="${esc(a.id)}" aria-label="nach unten"${i < liste.length - 1 ? "" : " disabled"}>↓</button>
+          <button type="button" class="btn klein leise-btn" data-aktion="arg-weg" data-id="${esc(a.id)}">Löschen</button></span></div>
+        <input type="text" data-arg="${esc(a.id)}" data-teil="kern" value="${esc(a.kern)}" placeholder="Worum geht es? (Stichworte)" aria-label="Kern des Arguments" autocomplete="off">
+        <select data-wahl="arg-masstab" data-id="${esc(a.id)}" aria-label="Maßstab">${masstabOptionen(a.masstab)}</select>
+        ${befunde.length ? `<div class="befundwahl"><span class="kicker">Befunde dazu</span>${befunde.map(b => `<label class="wahl"><input type="checkbox" data-wahl="arg-befund" data-id="${esc(a.id)}" data-befund-id="${esc(b.id)}"${a.befunde.indexOf(b.id) >= 0 ? " checked" : ""}><span>${esc(b.text || "(leer)")}${b.fund ? ` <span class="fund">${esc(b.fund)}</span>` : ""}</span></label>`).join("")}</div>` : ""}
+        <ul class="hinweise" data-live="hinweise-plan" data-id="${esc(a.id)}"></ul></div>`).join("")}
+      <button type="button" class="btn klein" data-aktion="arg-neu" data-seite="${seite}">+ Argument ${esc(SEITE_NAME[seite])}</button></section>`;
+  };
+  return `<h2>Schritt 3 · Argumente planen</h2>${speicherWarnung()}
+    <p>Bündle deine Befunde zu Argumenten: je Seite mindestens zwei, besser drei. Ein Argument darf mehrere Befunde nutzen. Ordne jede Seite so, dass das stärkste Argument zuletzt kommt.</p>
+    ${seiten().map(block).join("")}
+    <section class="karte"><h3>Übersicht deiner Argumente</h3><div data-live="uebersicht-arg"></div></section>
+    ${impulse("planen")}`;
+};
+function verschiebe(id, d){
+  const a = S.argumente.find(x => x.id === id); if (!a) return;
+  const gleiche = S.argumente.map((x, i) => [x, i]).filter(([x]) => x.seite === a.seite);
+  const pos = gleiche.findIndex(([x]) => x.id === id), ziel = gleiche[pos + d];
+  if (!ziel) return;
+  const i = gleiche[pos][1], j = ziel[1]; S.argumente[i] = ziel[0]; S.argumente[j] = a;
+}
+
+// ---------------------------------------------------------- Schritt 4 und 5: Argumente schreiben
+function vollstaendig(a){ return !!masstabName(a.masstab) && eigeneWoerter(a.nennen) >= 3 && eigeneWoerter(a.erklaeren) >= 3 && QIDS.every(q => querErfuellt(a, q)); }
+function vollZahl(seite){ return argumenteDer(seite).filter(vollstaendig).length; }
+const BEGRUENDET = wortRegex(["weil", "denn", "da", "dadurch", "deshalb", "daher", "deswegen", "sodass", "so dass", "weshalb", "wodurch", "wobei", "nämlich",
+  "bedeutet", "bedeutete", "heißt", "hieß", "zeigt", "zeigte", "führte", "führt", "liegt daran", "lag daran", "damit", "somit", "also", "folglich",
+  "wegen", "aufgrund", "ermöglicht", "ermöglichte", "bewirkt", "bewirkte", "sorgte", "verschaffte", "brachte", "sondern", "trotz", "obwohl", "zwar", "wer"]);
+const ERKLAER_STOPP = new Set(["keine", "nicht", "weil", "denn", "dass", "diese", "damit", "durch"].map(stamm).concat(Array.from(FRAGE_STAEMME)));
+function argumentText(a){ return [a.nennen, a.einwandText, a.erklaeren, a.beleg].concat(QIDS.map(q => a[q])).join(" "); }
+function querErfuellt(a, teil){
+  if (eigeneWoerter(a[teil]) >= 3) return true;
+  const rest = [a.nennen, a.einwandText, a.erklaeren, a.beleg].join(" ").toLowerCase();
+  return ((QF.find(q => q.id === teil) || {}).erkennung || []).some(m => rest.indexOf(String(m).toLowerCase()) >= 0);
+}
+function hinweiseArgument(a){
+  const h = [], name = masstabName(a.masstab);
+  if (!name) h.push("Wähle den Maßstab dieses Arguments.");
+  if (["nennen", "erklaeren"].concat(QIDS).some(t => String(a[t] || "").trim() && eigeneWoerter(a[t]) === 0)) h.push("Schreib die Satzanfänge weiter – dort steht noch kein eigener Gedanke.");
+  if (name && eigeneWoerter(a.nennen) >= 3 && !erwaehntMasstab(a.nennen, name, a.masstab)) h.push(`Nenne den Maßstab im Satz, etwa: Beim Maßstab „${name}“ …, damit klar ist, woran du misst.`);
+  if (eigeneWoerter(a.erklaeren) > 0){
+    const e = inhaltsWoerter(ohneSatzanfaenge(a.erklaeren)).filter(w => !ERKLAER_STOPP.has(w)), n = new Set(inhaltsWoerter(a.nennen));
+    const wiederholt = e.length && e.filter(w => n.has(w)).length / e.length >= 0.8;
+    if (wiederholt) h.push("Dein Erklärsatz wiederholt nur das Genannte. Erkläre: " + TX.erklaeren_frage);
+    else if (eigeneWoerter(a.erklaeren) < 4) h.push("Dein Erklärsatz ist sehr kurz. Sagt er, warum?");
+    else if (!BEGRUENDET.test(a.erklaeren) && !/[;:]/.test(a.erklaeren)) h.push("Sagt dein Erklärsatz, warum? Wörter wie weil, denn, dadurch helfen.");
+  } else if (eigeneWoerter(a.nennen) > 0) h.push("Erkläre dein Argument: " + TX.erklaeren_frage);
+  const mitFundstelle = hatFundstelle(argumentText(a));
+  if (eigeneWoerter(a.nennen) > 0 && eigeneWoerter(a.erklaeren) > 0 && !mitFundstelle) h.push(a.beleg.trim() ? "Gib die Fundstelle an, z. B. " + TX.fundstelle_beispiel + "." : "Fällt dir ein Beispiel oder Beleg ein? Er macht das Argument deutlich stärker.");
+  const offen = QF.filter(q => !querErfuellt(a, q.id)).map(q => q.offen);
+  if (offen.length && (a.nennen.trim() || a.erklaeren.trim())) h.push("Noch offen: Schreib, " + undListe(offen) + ".");
+  if (a.einwand && !a.einwandText.trim()) h.push("Du hast einen Einwand gewählt. Widerlege ihn in einem Satz – oder nimm ihn wieder heraus.");
+  const fallen = new Set(fallenTreffer(argumentText(a)));
+  a.befunde.forEach(id => { const b = S.befunde.find(x => x.id === id); if (b && b.karte && istFalle(b.karte) && b.seite !== "haelt") fallen.add(karteNach(b.karte)); });
+  fallen.forEach(f => h.push("Prüfe diese Aussage: " + f.rueckfrage));
+  return h;
+}
+function absatzTeile(a){
+  return [["nennen", "nennen"], ["einwandText", "einwand"], ["erklaeren", "erklaeren"], ["beleg", "beleg"]].concat(QIDS.map(q => [q, "frage"]))
+    .filter(([t]) => String(a[t] || "").trim()).map(([t, rolle]) => ({ rolle, text: a[t].trim() }));
+}
+function argumentKarte(a, i, zweiter){
+  const id = esc(a.id), name = masstabName(a.masstab);
+  const feld = (teil, titel, liste, hilfe, kurz, extra) => `<div class="teil teil-${teil}"><label class="teil-titel" for="f-${id}-${teil}">${titel}</label>
+      ${hilfe ? `<p class="leise">${hilfe}</p>` : ""}${extra || ""}${liste ? satzanfaenge(liste, `arg:${a.id}:${teil}`, a.masstab) : ""}
+      <textarea id="f-${id}-${teil}" data-arg="${id}" data-teil="${teil}"${kurz ? ' class="kurz"' : ""} rows="${kurz ? 2 : 3}">${esc(a[teil])}</textarea></div>`;
+  const befunde = a.befunde.map(b => S.befunde.find(x => x.id === b)).filter(Boolean);
+  const haelt = S.befunde.filter(b => b.seite === "haelt");
+  const gegen = zweiter ? argumenteDer(seiten()[0]) : [];
+  const antwort = zweiter && gegen.length ? `<div class="teil"><label class="teil-titel" for="w-${id}-antwort">Antwortet auf (freiwillig)</label>
+      <select id="w-${id}-antwort" data-wahl="arg-antwort" data-id="${id}"><option value="">– auf kein bestimmtes Argument –</option>${gegen.map((g, j) =>
+        `<option value="${esc(g.id)}"${a.antwortAuf === g.id ? " selected" : ""}>Argument ${j + 1}: ${esc((g.kern || g.nennen || "").slice(0, 70) || "(ohne Text)")}</option>`).join("")}</select></div>` : "";
+  const einwand = haelt.length ? `<div class="teil"><label class="teil-titel" for="w-${id}-einwand">Einwand widerlegen (freiwillig)</label>
+      <p class="leise">Eine Aussage, die nicht standhält, kannst du hier aufgreifen und widerlegen.</p>
+      <select id="w-${id}-einwand" data-wahl="arg-einwand" data-id="${id}"><option value="">– kein Einwand –</option>${haelt.map(b =>
+        `<option value="${esc(b.id)}"${a.einwand === b.id ? " selected" : ""}>${esc(b.text.slice(0, 80) || "(ohne Text)")}</option>`).join("")}</select>
+      ${a.einwand ? satzanfaenge("einwand", `arg:${a.id}:einwandText`) + `<textarea data-arg="${id}" data-teil="einwandText" rows="2" aria-label="Einwand widerlegen">${esc(a.einwandText)}</textarea>` : ""}</div>` : "";
+  const antwortArg = zweiter && a.antwortAuf ? S.argumente.find(x => x.id === a.antwortAuf) : null;
+  const antwortAnfaenge = antwortArg && name ? satzanfaenge("antwort", `arg:${a.id}:nennen`, a.masstab, antwortArg.masstab) : "";
+  const anschluss = i >= 1 && name ? satzanfaenge("anschluss", `arg:${a.id}:nennen`) : "";
+  const ohneMasstab = !name && S.hilfen ? `<p class="leise">Wähle oben zuerst den Maßstab – dann erscheinen hier Satzanfänge.</p>` : "";
+  return `<article class="argkarte" data-arg-karte="${id}">
+    <div class="plan-kopf"><span class="kicker">Argument ${i + 1}${name ? " · " + esc(name) : ""}</span><span class="status" data-live="voll" data-id="${id}"></span></div>
+    <select data-wahl="arg-masstab" data-id="${id}" aria-label="Maßstab">${masstabOptionen(a.masstab)}</select>
+    ${a.kern || befunde.length ? `<p class="leise plan-notiz">${a.kern ? "Dein Plan: " + esc(a.kern) : ""}${befunde.map(b => ` <span class="fund">${esc(b.fund || "Befund")}</span>`).join("")}</p>` : ""}
+    ${antwort}
+    ${feld("nennen", "1 · Nennen", name ? (a.seite === "dafuer" ? "nennen_dafuer" : "nennen_dagegen") : "", "Was spricht " + SEITE_NAME[a.seite] + "? Beginne mit dem Maßstab.", false, ohneMasstab + anschluss + antwortAnfaenge)}
+    ${feld("erklaeren", "2 · Erklären", "erklaeren", esc(TX.erklaeren_frage))}
+    ${feld("beleg", "3 · Beispiel oder Beleg <span class=\"leise\">(freiwillig, aber sehr sinnvoll)</span>", "beleg", "Mit Fundstelle: (M…, Z. …).", true)}
+    ${einwand}
+    ${QF.map(q => feld(q.id, esc(q.titel), q.id, "", true)).join("")}
+    <div class="absatz-vorschau"><span class="kicker">So liest sich dein Absatz</span><p class="absatz" data-live="absatz" data-id="${id}"></p></div>
+    <ul class="hinweise" data-live="hinweise-arg" data-id="${id}"></ul>
+    <div class="knoepfe"><button type="button" class="btn klein leise-btn" data-aktion="arg-weg" data-id="${id}">Argument löschen</button></div>
+  </article>`;
+}
+function schreibSchritt(n){
+  const zweiter = n === 5, seite = seiten()[zweiter ? 1 : 0], liste = argumenteDer(seite);
+  const b = THEMA.beispiele, ba = b.argument;
+  const gegenseite = S.tendenz === "ja" || S.tendenz === "nein";
+  return `<h2>Schritt ${n} · ${esc(seiteTitel(seite))}${gegenseite ? (zweiter ? " <span class=\"leise\">(deine Seite)</span>" : " <span class=\"leise\">(Gegenseite)</span>") : ""}</h2>${speicherWarnung()}
+    <p>Schreibe jedes Argument im Dreischritt: <strong>nennen</strong> (mit Maßstab), <strong>erklären</strong> (warum?), <strong>Beispiel oder Beleg</strong>.${QF.length ? " Dazu je ein Satz, " + esc(undListe(QF.map(q => q.offen))) + "." : ""}${zweiter ? " Das stärkste Argument kommt zuletzt." : ""}</p>
+    <p class="status" data-live="zaehler-voll" data-seite="${seite}"></p>
+    ${zweiter ? `<section class="karte"><h3>Überleitung</h3><p class="leise">Ein Satz, der von der einen Seite zur anderen führt.</p>${satzanfaenge("ueberleitung_" + seite, "ueberleitung")}
+      <textarea data-feld="ueberleitung" class="kurz" rows="2" aria-label="Überleitung">${esc(S.ueberleitung)}</textarea></section>` : ""}
+    ${liste.map((a, i) => argumentKarte(a, i, zweiter)).join("")}
+    <button type="button" class="btn klein" data-aktion="arg-neu" data-seite="${seite}">+ Argument ${esc(SEITE_NAME[seite])}</button>
+    ${zweiter ? `<ul class="hinweise" data-live="masstab-abdeckung"></ul>` : ""}
+    ${S.hilfen ? `<details class="beispiel hilfe"><summary>Beispiel für einen Dreischritt ansehen</summary><p class="leise">${esc(b.thema)}</p>
+      <p><span class="rolle-nennen">${esc(ba.nennen)}</span> <span class="rolle-erklaeren">${esc(ba.erklaeren)}</span> <span class="rolle-beleg">${esc(ba.beleg)}</span>${QF.length ? ` <span class="rolle-frage">${esc(QIDS.map(q => ba[q] || "").join(" ").trim())}</span>` : ""}</p>
+      <p class="leise">Nennen · Erklären · Beleg${QF.length ? " · " + esc(QF.map(q => q.kurz).join(", ")) : ""}</p></details>` : ""}
+    ${impulse("schreiben")}`;
+}
+RENDER[4] = () => schreibSchritt(4);
+RENDER[5] = () => schreibSchritt(5);
+function masstabAbdeckung(){
+  const genutzt = new Set(S.argumente.map(a => a.masstab));
+  const fehlt = masstaebeGueltig().filter(m => !genutzt.has(m.id)).map(m => m.name);
+  return fehlt.length ? [`Diese Maßstäbe hast du festgelegt, aber noch kein Argument nutzt sie: ${fehlt.join(", ")}. Ergänze ein Argument oder streiche den Maßstab in Schritt 1.`] : [];
+}
+
+// ---------------------------------------------------------- Schritt 6: Schluss
+// Floskeln gehören zu diesem Ablauf: „teils ähnlich, teils verschieden“ ist beim Vergleichen eine legitime Feststellung
+function floskeln(t){
+  const f = [], s = String(t || "");
+  if (/teils[,\s]+teils/i.test(s) || /(^|[^a-zäöü])teils\s+\S+(\s+\S+)?\s*(und|,)\s*teils/i.test(s)) f.push("teils, teils");
+  if (/zum teil[^.]{0,80}zum teil/i.test(s)) f.push("zum Teil … zum Teil");
+  if (/multikausal/i.test(s)) f.push("multikausal");
+  if (/nicht gerade förderlich/i.test(s)) f.push("nicht gerade förderlich");
+  if (/kommt (ganz )?(darauf|auf (die|den|das) \S+) an/i.test(s)) f.push("kommt darauf an");
+  if (/muss (jede|jeder) (selbst|für sich)/i.test(s)) f.push("muss jeder selbst entscheiden");
+  if (/einerseits/i.test(s) && !/wiegt|schwerer|überwieg|entscheidend|stärker|wichtiger/i.test(s)) f.push("einerseits … andererseits");
+  return f;
+}
+function hinweiseWerturteil(){
+  const h = [], w = S.schluss.werturteil;
+  if (OP.werturteil !== "pflicht" || eigeneWoerter(w) < 5) return h;
+  if (!/maßstab|gemessen an|wert/i.test(w)) h.push("Nenne in deinem Werturteil ausdrücklich deinen Wertmaßstab: Woran misst du, was gut oder schlecht ist?");
+  if (!/ander|aus sicht|man kann auch|wer .{0,60}(sieht|meint|urteilt|gewichtet)/i.test(w)) h.push(`Zeig auch, dass man mit einem anderen Wertmaßstab anders urteilen kann. Das gehört zu „${OP_NAME}“.`);
+  return h;
+}
+function hinweiseSchluss(){
+  const h = [], g = S.schluss.gewichtung, u = S.schluss.urteil;
+  if (!masstabName(S.schluss.masstab)) h.push("Wähle den Maßstab, der für dich am schwersten wiegt.");
+  if (woerter(g) >= 3 && !BEGRUENDET.test(g)) h.push("Begründe, warum gerade dieser Maßstab am schwersten wiegt (weil …).");
+  if (masstabName(S.schluss.masstab) && woerter(g) >= 3 && !erwaehntMasstab(g, masstabName(S.schluss.masstab))) h.push("Nenne den Maßstab auch im Satz.");
+  if (woerter(g) >= 3 && woerter(u) < 5) h.push("Schreib dein Gesamturteil: " + TX.urteil_frage);
+  floskeln(u).concat(floskeln(g)).forEach(x => h.push(`„${x}“ ist eine Floskel und noch kein Urteil. Sag, was schwerer wiegt und warum.`));
+  (TX.schluss_hinweise || []).forEach(x => { const re = new RegExp(x.muster, "i"); if (saetze(u).some(s => re.test(s) && (!x.verneint || VERNEINT.test(s)))) h.push(x.text); });
+  if (OP.werturteil === "aus" && /(nach|aus) heutige[nmr]? (sicht|maßst|vorstell|verständnis|wert)|heutige[nmr]? (maßstäbe|vorstellungen|werte)/i.test(u))
+    h.push(`Beim Operator „${OP_NAME}“ urteilst du in der Sache, mit den Maßstäben der Zeit, nicht nach heutigen Werten. Prüfe, ob dein Urteil an heutigen Vorstellungen misst.`);
+  const wm = masstabName(S.schluss.masstab);
+  if (S.schluss.wahl && wm){
+    const zu = S.argumente.filter(a => a.masstab === S.schluss.masstab), f = zu.filter(a => a.seite === "dafuer").length, g2 = zu.filter(a => a.seite === "dagegen").length;
+    if (S.schluss.wahl === "ja" && g2 > f) h.push(`Den Maßstab „${wm}“ gewichtest du am schwersten – in deinen Argumenten spricht er aber eher dagegen. Passt dein Urteil dazu?`);
+    if (S.schluss.wahl === "nein" && f > g2) h.push(`Den Maßstab „${wm}“ gewichtest du am schwersten – in deinen Argumenten spricht er aber eher dafür. Passt dein Urteil dazu?`);
+  }
+  if (/sowohl[^.]{0,80}als auch/i.test(u) && !/wiegt|schwerer|überwieg|entscheidend/i.test(u)) h.push("„sowohl … als auch“ beschreibt beide Seiten, entscheidet aber nicht. Sag, was schwerer wiegt.");
+  fallenTreffer(g + " " + u).forEach(x => h.push("Prüfe diese Aussage: " + x.rueckfrage));
+  return h;
+}
+function werturteilKarte(){
+  if (OP.werturteil === "aus") return "";
+  const pflicht = OP.werturteil === "pflicht";
+  const text = pflicht
+    ? `Der Operator „${OP_NAME}“ verlangt nach dem Sachurteil dein eigenes Werturteil. Lege offen, nach welchem Wertmaßstab du urteilst, und zeige, dass man mit einem anderen Wertmaßstab anders urteilen kann.`
+    : (TX.werturteil_hilfe || "Wenn du auch nach heutigen Maßstäben werten willst: Kennzeichne das und nenne den Wertmaßstab.");
+  return `<section class="karte${pflicht ? " betont" : ""}"><h3>${pflicht ? "Dein Werturteil" : "Werturteil"} <span class="leise">(${pflicht ? "Pflicht" : "freiwillig"})</span></h3><p class="leise">${esc(text)} Es steht als eigener Absatz nach dem Sachurteil.</p>
+      ${satzanfaenge("werturteil", "schluss.werturteil")}<textarea data-feld="schluss.werturteil" class="kurz" rows="${pflicht ? 4 : 2}" aria-label="Werturteil">${esc(S.schluss.werturteil)}</textarea>
+      <ul class="hinweise" data-live="hinweise-werturteil"></ul></section>`;
+}
+RENDER[6] = function(){
+  const b = THEMA.beispiele;
+  const abgleich = seiten().map(seite => argumenteDer(seite).map((a, i) => `<li><span class="kicker">${esc(SEITE_NAME[seite])} · ${esc(masstabName(a.masstab) || "ohne Maßstab")}</span>${esc(a.nennen || a.kern || "(noch leer)")}</li>`).join("")).join("");
+  return `<h2>Schritt 6 · Schluss</h2>${speicherWarnung()}
+    <div class="pruefpunkte"><strong>Prüfpunkte</strong><ul><li>Welcher Maßstab wiegt am schwersten – und warum?</li><li>Dein Gesamturteil beantwortet die Frage. Es darf differenziert sein: für wen, worin, wie lange.</li><li>Dein Urteil passt zu deinen Argumenten.</li>${OP.werturteil === "aus" ? "<li>Du urteilst in der Sache, mit den Maßstäben der Zeit (Sachurteil), nicht nach heutigen Werten.</li>" : OP.werturteil === "pflicht" ? "<li>Dein eigenes Werturteil nennt seinen Wertmaßstab und zeigt, dass man auch anders urteilen kann.</li>" : ""}</ul></div>
+    <section class="karte betont"><h3>Gewichtung</h3>
+      <select data-wahl="schluss-masstab" aria-label="Maßstab, der am schwersten wiegt">${masstabOptionen(S.schluss.masstab, "Welcher Maßstab wiegt am schwersten?")}</select>
+      ${masstabName(S.schluss.masstab) ? satzanfaenge("gewichtung", "schluss.gewichtung", S.schluss.masstab) : (S.hilfen ? `<p class="leise">Wähle zuerst den Maßstab – dann erscheinen hier Satzanfänge.</p>` : "")}
+      <textarea data-feld="schluss.gewichtung" rows="3" aria-label="Gewichtung">${esc(S.schluss.gewichtung)}</textarea></section>
+    <section class="karte betont"><h3>Gesamturteil</h3>
+      <p class="leise">Dein Urteil in einem Wort:</p><div class="wahlreihe">${[["ja", TX.urteil_wahl.ja], ["nein", TX.urteil_wahl.nein], ["diff", TX.urteil_wahl.diff]].map(([v, t]) => `<label class="wahl"><input type="radio" name="urteil-wahl" value="${v}"${S.schluss.wahl === v ? " checked" : ""}><span>${esc(t)}</span></label>`).join("")}</div>
+      ${satzanfaenge("urteil", "schluss.urteil")}
+      <textarea data-feld="schluss.urteil" rows="4" aria-label="Gesamturteil">${esc(S.schluss.urteil)}</textarea>
+      <ul class="hinweise" data-live="hinweise-schluss"></ul></section>
+    <section class="karte"><h3>Abgleich mit deinen Argumenten</h3><p class="leise">Passt dein Urteil zu jedem Argument? Welches lässt du gelten, welches wiegt weniger, und warum?</p><ul class="abgleich" data-abgleich>${abgleich}</ul></section>
+    ${werturteilKarte()}
+    ${S.hilfen ? `<details class="beispiel hilfe"><summary>Beispiel für Gewichtung und Urteil ansehen</summary><p class="leise">${esc(b.thema)}</p><p>${esc(b.gewichtung)}</p>${b.urteile.map(u => `<p>${esc(u)}</p>`).join("")}<p class="leise">Beide Urteile sind vertretbar: Entscheidend ist die Begründung, nicht das Ergebnis.</p></details>` : ""}
+    ${impulse("schluss")}`;
+};
+
+// ---------------------------------------------------------- Für Schritt 7 (Überarbeiten, im Kern)
+function gesamttext(){
+  const abs = [], [s1, s2] = seiten();
+  if (S.einleitung.trim()) abs.push({ rolle: "einleitung", teile: [{ rolle: "einleitung", text: S.einleitung.trim() }] });
+  argumenteDer(s1).forEach(a => { const t = absatzTeile(a); if (t.length) abs.push({ rolle: "argument", seite: s1, id: a.id, teile: t }); });
+  let erster = true;
+  argumenteDer(s2).forEach(a => {
+    const t = absatzTeile(a); if (!t.length) return;
+    if (erster && S.ueberleitung.trim()) t.unshift({ rolle: "ueberleitung", text: S.ueberleitung.trim() });
+    erster = false; abs.push({ rolle: "argument", seite: s2, id: a.id, teile: t });
+  });
+  const schluss = [["gewichtung", S.schluss.gewichtung], ["urteil", S.schluss.urteil]].filter(([, x]) => x.trim()).map(([rolle, x]) => ({ rolle, text: x.trim() }));
+  if (schluss.length) abs.push({ rolle: "schluss", teile: schluss });
+  if (OP.werturteil !== "aus" && S.schluss.werturteil.trim()) abs.push({ rolle: "werturteil", teile: [{ rolle: "werturteil", text: S.schluss.werturteil.trim() }] });
+  return { absaetze: abs };
+}
+function farbenHinweis(){ return "Fehlt einem Absatz eine Farbe, fehlt ihm ein Teil."; }
+function legende(){ return `<span class="rolle-nennen">nennen</span> <span class="rolle-erklaeren">erklären</span> <span class="rolle-beleg">Beleg</span> ${QF.length ? `<span class="rolle-frage">${esc(QF.map(q => q.kurz).join(", "))}</span> ` : ""}<span class="rolle-einwand">Einwand</span>`; }
+function hinweiseGesamt(){
+  const fl = new Set(); klartext().split(/\n\s*\n/).forEach(p => floskeln(p).forEach(x => fl.add(x)));
+  return Array.from(fl).map(x => `„${x}“ steht in deinem Text. Ersetze die Floskel durch eine Begründung.`).concat(fallenTreffer(klartext()).map(f => "Prüfe diese Aussage: " + f.rueckfrage)).concat(masstabAbdeckung());
+}
+function autoPruefungen(){
+  const alle = S.argumente.filter(a => absatzTeile(a).length);
+  const jedes = f => alle.length > 0 && alle.every(f);
+  return {
+    zahl: () => vollZahl("dafuer") >= 2 && vollZahl("dagegen") >= 2,
+    masstab: () => jedes(a => !!masstabName(a.masstab) && erwaehntMasstab(a.nennen, masstabName(a.masstab), a.masstab)),
+    erklaert: () => jedes(a => eigeneWoerter(a.erklaeren) >= 3),
+    belege: () => materialien(klartext()).size >= 2,
+    querfragen: () => jedes(a => QIDS.every(q => querErfuellt(a, q))),
+    gewichtung: () => !!masstabName(S.schluss.masstab) && eigeneWoerter(S.schluss.gewichtung) >= 5,
+    werturteil: () => eigeneWoerter(S.schluss.werturteil) >= 5,
+  };
+}
+
+// ============================================================ Eingaben des Ablaufs
+const FELD_ABLAUF = {
+  "data-masstab": (el, v) => { const m = S.masstaebe.find(x => x.id === el.getAttribute("data-masstab")); if (m) m.name = v; },
+  "data-arg": (el, v) => { const a = S.argumente.find(x => x.id === el.getAttribute("data-arg")); if (a) a[el.getAttribute("data-teil")] = v; },
+  "data-befund": (el, v) => { const b = S.befunde.find(x => x.id === el.getAttribute("data-befund")); if (b) b[el.getAttribute("data-teil")] = v; },
+};
+function aenderungAblauf(el){
+  if (el.hasAttribute("data-vergleich")){ const k = el.getAttribute("data-vergleich"); if (el.checked) S.vergleich[k] = true; else delete S.vergleich[k]; speichern(); render(); return true; }
+  if (el.name === "tendenz"){ S.tendenz = el.value; speichern(); render(); return true; }
+  if (el.name === "zuerst"){ S.zuerst = el.value; speichern(); render(); return true; }
+  if (el.name === "urteil-wahl"){ S.schluss.wahl = el.value; speichern(); render(); return true; }
+  return false;
+}
+const AENDERUNG_ABLAUF = {
+  "befund-seite": el => { const b = S.befunde.find(x => x.id === el.getAttribute("data-id")); if (b) b.seite = el.value; },
+  "befund-masstab": el => { const b = S.befunde.find(x => x.id === el.getAttribute("data-id")); if (b) b.masstab = el.value; },
+  "arg-masstab": el => { const a = S.argumente.find(x => x.id === el.getAttribute("data-id")); if (a) a.masstab = el.value; },
+  "arg-antwort": el => { const a = S.argumente.find(x => x.id === el.getAttribute("data-id")); if (a) a.antwortAuf = el.value; },
+  "arg-einwand": el => { const a = S.argumente.find(x => x.id === el.getAttribute("data-id")); if (a) a.einwand = el.value; },
+  "schluss-masstab": el => { S.schluss.masstab = el.value; },
+  "arg-befund": el => {
+    const a = S.argumente.find(x => x.id === el.getAttribute("data-id")), b = el.getAttribute("data-befund-id"); if (!a) return;
+    a.befunde = a.befunde.filter(x => x !== b); if (el.checked) a.befunde.push(b);
+    if (el.checked && !a.masstab){ const bf = S.befunde.find(x => x.id === b); if (bf && masstabName(bf.masstab)) a.masstab = bf.masstab; }
+  },
+};
+const AKTION_ABLAUF = {
+  "masstab-weg": el => { S.masstaebe = S.masstaebe.filter(m => m.id !== el.getAttribute("data-id")); speichern(); render(); },
+  "masstab-neu": () => { S.masstaebe.push({ id: neueId("m"), name: "" }); speichern(); render(); const f = document.querySelectorAll("[data-masstab]"); if (f.length) f[f.length - 1].focus(); },
+  karte: el => {
+    const k = karteNach(el.getAttribute("data-id")); if (!k) return;
+    S.befunde.push({ id: neueId("b"), text: k.text, fund: k.fund || "", seite: el.getAttribute("data-seite"), masstab: masstabName(k.masstab) ? k.masstab : "", karte: k.id });
+    speichern(); render();
+  },
+  "befund-neu": () => { const b = { id: neueId("b"), text: "", fund: "", seite: "dafuer", masstab: "", karte: "" }; S.befunde.push(b); speichern(); render(); const f = document.querySelector(`[data-befund="${b.id}"][data-teil="text"]`); if (f) f.focus(); },
+  "befund-weg": el => { const id = el.getAttribute("data-id"), b0 = S.befunde.find(b => b.id === id);
+    if (b0 && b0.text.trim() && !window.confirm("Diesen Befund löschen?")) return;
+    S.befunde = S.befunde.filter(b => b.id !== id); S.argumente.forEach(a => { a.befunde = a.befunde.filter(x => x !== id); if (a.einwand === id) a.einwand = ""; }); speichern(); render(); },
+  "arg-neu": el => { const a = neuesArgument(el.getAttribute("data-seite")); S.argumente.push(a); speichern(); render(); },
+  "arg-weg": el => { const id = el.getAttribute("data-id"), a0 = S.argumente.find(a => a.id === id);
+    if (a0 && [a0.kern].concat(TEILE.map(t => a0[t])).some(x => x.trim()) && !window.confirm("Dieses Argument mit allem, was du dazu geschrieben hast, löschen?")) return;
+    S.argumente = S.argumente.filter(a => a.id !== id); S.argumente.forEach(a => { if (a.antwortAuf === id) a.antwortAuf = ""; }); speichern(); render(); },
+  "arg-hoch": el => { verschiebe(el.getAttribute("data-id"), -1); speichern(); render(); },
+  "arg-runter": el => { verschiebe(el.getAttribute("data-id"), 1); speichern(); render(); },
+};
+const LIVE_ABLAUF = {
+  "masstab-zahl": () => { const n = masstaebeGueltig().length; return n >= 2 ? `${n} Maßstäbe` : `<span class="nein">Mindestens zwei Maßstäbe nötig (jetzt ${n}).</span>`; },
+  "wortzahl": el => { const q = el.getAttribute("data-quelle"); return `<span class="zahl">${woerter(q === "einleitung" ? S.einleitung : "")}</span> Wörter`; },
+  "hinweise-einleitung": () => hinweisListe(hinweiseEinleitung()),
+  "uebersicht": () => uebersichtTabelle(),
+  "uebersicht-arg": () => uebersichtTabelle(S.argumente),
+  "zaehler": el => zaehlerText(el.getAttribute("data-seite")),
+  "hinweise-plan": el => { const a = S.argumente.find(x => x.id === el.getAttribute("data-id")); return a ? hinweisListe(hinweisePlan(a)) : ""; },
+  "hinweise-arg": el => { const a = S.argumente.find(x => x.id === el.getAttribute("data-id")); return a ? hinweisListe(hinweiseArgument(a)) : ""; },
+  "absatz": el => { const a = S.argumente.find(x => x.id === el.getAttribute("data-id")); if (!a) return ""; const t = absatzTeile(a); return t.length ? t.map(x => `<span class="rolle-${x.rolle}">${esc(x.text)}</span>`).join(" ") : `<span class="leise">Noch leer.</span>`; },
+  "voll": el => { const a = S.argumente.find(x => x.id === el.getAttribute("data-id")); return a && vollstaendig(a) ? `<span class="ok">✓ vollständig</span>` : `<span class="nein">noch nicht vollständig</span>`; },
+  "zaehler-voll": el => { const seite = el.getAttribute("data-seite"), n = vollZahl(seite); return `${esc(seiteTitel(seite))}: <span class="zahl">${n} von 3 vollständig</span> ${n < 2 ? "· mindestens zwei" : n < 3 ? "· ein drittes macht die Seite stärker" : "· stark"}`; },
+  "masstab-abdeckung": () => hinweisListe(masstabAbdeckung()),
+  "hinweise-schluss": () => hinweisListe(hinweiseSchluss()),
+  "hinweise-werturteil": () => hinweisListe(hinweiseWerturteil()),
+};
+
+// ============================================================ Zustand und Speicher
+const LETZTER = SCHRITT_ZAHL - 1;   // Überarbeiten und Abgabe
+// urteilen behält seine Schlüssel (auch „speicher“ aus dem Thema); jeder andere Ablauf speichert unter eigenem Namen
+function speicherSchluessel(ablauf){ return ablauf === ALTER_ABLAUF ? (THEMA.speicher || ("writinglab_" + THEMA.kennung + "_s1")) : "writinglab_" + THEMA.kennung + "_" + ablauf + "_s1"; }
+const SPEICHER = speicherSchluessel(ABLAUF_NAME);
+let speicherOk = true;
+try { const k = SPEICHER + "_probe"; localStorage.setItem(k, "1"); localStorage.removeItem(k); } catch (e) { speicherOk = false; }
+
+// Hilfen-Stufe des Themas: „training“ (Standard) startet mit Hilfen, „klausurnah“ ohne; der Schalter bleibt
+function neuerZustand(){
+  return Object.assign({ v: 1, ablauf: ABLAUF_NAME, kennung: THEMA.kennung, schritt: 0, hilfen: THEMA.hilfen_stufe !== "klausurnah", karten: false, seed: Math.floor(Math.random() * 2147483647) },
+    zustandNeu(), { haken: {}, endfassung: null, impulse: {}, zaehler: 0 });
+}
+function ablaufVon(o){ return o.ablauf === undefined ? ALTER_ABLAUF : o.ablauf; }
+// Ein Stand desselben Themas aus einem anderen Ablauf (andere Schritte): wird nicht geladen, aber eigens gemeldet
+function fremderAblauf(o){ return !!o && typeof o === "object" && o.kennung === THEMA.kennung && o.v === 1 && ablaufVon(o) !== ABLAUF_NAME; }
+
+// Prüft und bereinigt einen gespeicherten oder geladenen Stand. null = unbrauchbar (anderes Thema, andere Fassung, anderer Ablauf).
+function normalisieren(o){
+  if (!o || typeof o !== "object" || o.kennung !== THEMA.kennung || o.v !== 1 || ablaufVon(o) !== ABLAUF_NAME) return null;
+  const n = neuerZustand();
+  n.schritt = Number.isInteger(o.schritt) && o.schritt >= 0 && o.schritt <= LETZTER ? o.schritt : 0;
+  n.hilfen = o.hilfen !== false; n.karten = o.karten === true;
+  if (Number.isInteger(o.seed)) n.seed = o.seed;
+  if (o.haken && typeof o.haken === "object") {
+    THEMA.checkliste.forEach(c => { if (o.haken[c.id] === true) n.haken[c.id] = true; });
+    ((THEMA.inhalt && THEMA.inhalt.punkte) || []).forEach(p => { const k = "inhalt:" + p.id; if (o.haken[k] === true) n.haken[k] = true; });
+  }
+  n.endfassung = typeof o.endfassung === "string" ? str(o.endfassung, 60000) : null;
+  n.zeit = typeof o.zeit === "number" && isFinite(o.zeit) ? o.zeit : 0;
+  if (o.impulse && typeof o.impulse === "object") Object.keys(o.impulse).forEach(k => { const v = o.impulse[k]; if (nurId(k) && Number.isInteger(v) && v >= 0 && v < 10) n.impulse[k] = v; });
+  n.zaehler = Number.isInteger(o.zaehler) && o.zaehler >= 0 ? o.zaehler : 0;
+  zustandNormalisieren(o, n);
+  return n;
+}
+function lesbar(roh){ try { return !!normalisieren(JSON.parse(roh)); } catch (e) { return false; } }
+
+let zuletzt = null;   // zuletzt gelesener oder geschriebener, lesbarer Speicherinhalt
+function laden(){
+  let roh = null;
+  try { roh = localStorage.getItem(SPEICHER); } catch (e) { speicherOk = false; }
+  if (!roh) return neuerZustand();
+  try { const n = normalisieren(JSON.parse(roh)); if (n){ zuletzt = roh; return n; } } catch (e) {}
+  return neuerZustand();
+}
+let S = laden();
+// Datenrettung: Was im Speicher liegt und diese Seite nicht lesen kann (beschädigt, andere Fassung, anderer Ablauf),
+// wird vor dem Überschreiben nach SPEICHER + "_alt" kopiert, wenn dort noch nichts liegt.
+function retten(){
+  const roh = localStorage.getItem(SPEICHER);
+  if (!roh || roh === zuletzt || lesbar(roh)) return;
+  if (!localStorage.getItem(SPEICHER + "_alt")) localStorage.setItem(SPEICHER + "_alt", roh);
+}
+function speichern(){
+  S.zeit = Date.now(); if (!speicherOk) return;
+  try { retten(); const t = JSON.stringify(S); localStorage.setItem(SPEICHER, t); zuletzt = t; } catch (e) { speicherOk = false; }
+}
+// Zwei Tabs: Ein neuerer Stand aus einem anderen Tab wird übernommen, statt ihn zu überschreiben
+function abgleichen(){
+  let roh = null; try { roh = localStorage.getItem(SPEICHER); } catch (e) { return; }
+  if (!roh) return;
+  try { const n = normalisieren(JSON.parse(roh)); if (n && n.zeit > (S.zeit || 0)){ S = n; zuletzt = roh; render(); } } catch (e) {}
+}
+window.addEventListener("storage", e => { if (e.key === SPEICHER) abgleichen(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) abgleichen(); });
+window.addEventListener("pageshow", abgleichen);
+window.addEventListener("focus", abgleichen);
+function neueId(p){ S.zaehler += 1; return p + S.zaehler; }
+
+// ============================================================ Schritte
+function schrittName(n){ return n === 0 ? "Start" : n === LETZTER ? "Überarbeiten" : ablaufSchrittName(n); }
+// Sperren: sperreNach(k) im Ablauf ist die Bedingung nach Schritt k, bevor es zu k+1 geht
+function darfWeiter(n){
+  for (let k = 1; k < n; k++){ const g = sperreNach(k); if (g) return { ok: false, grund: g, nach: k }; }
+  return { ok: true, grund: "" };
+}
+function endfassungHinweis(){ return S.endfassung !== null && S.schritt >= 1 && S.schritt <= LETZTER - 1 ? `<p class="hinweis">Du hast in Schritt ${LETZTER} eine freie Endfassung angelegt. Änderungen hier wirken sich darauf nicht mehr aus. In Schritt ${LETZTER} kannst du die Endfassung verwerfen.</p>` : ""; }
+
+RENDER[0] = function(){
+  const angefangen = begonnen();
+  return `<div class="deckel"><span class="kicker">${esc(THEMA.kurs)} · Writing Lab</span><h1>${esc(THEMA.titel)}</h1>
+    <div class="leitfrage"><span class="kicker">Dein Auftrag</span><p>${esc(THEMA.auftrag)}</p></div></div>
+    ${speicherWarnung()}
+    <section class="karte"><h3>So gehst du vor</h3>
+      <p class="leise"><strong>„${esc(OP_NAME)}“</strong> heißt: ${esc(OP.definition)}.</p><ol class="liste">
+      ${vorgehen().concat(["Überarbeiten und als PDF abgeben."]).map(x => `<li>${x}</li>`).join("\n      ")}</ol></section>
+    <section class="karte"><h3>Leg dir bereit</h3><ul class="liste">${THEMA.materialien.map(m => `<li><strong>${esc(m.id)}</strong> · ${esc(m.art)}: ${esc(m.text)}</li>`).join("")}</ul>
+      <p class="leise">Dein Text wird nur auf diesem Gerät gespeichert, automatisch bei jeder Eingabe. Öffne die Seite <strong>nicht in einem privaten Tab</strong> – dort geht dein Text beim Schließen verloren. Schreib auf demselben Gerät und im selben Browser weiter. Für einen Gerätewechsel: oben „Sichern“ → „Stand als Datei sichern“, auf dem anderen Gerät „Stand aus Datei laden“.</p></section>
+    <div class="knoepfe"><button type="button" class="btn voll" id="los">${angefangen ? "Weiterschreiben" : "Los geht’s"}</button>
+    ${angefangen ? `<button type="button" class="btn leise-btn" data-aktion="neu">Neu beginnen</button>` : ""}</div>`;
+};
+
+// ---------------------------------------------------------- Letzter Schritt: Überarbeiten und Abgabe
+let farbenAn = true, druckName = "";
+function klartext(){
+  if (S.endfassung !== null) return S.endfassung;
+  return gesamttext().absaetze.map(p => p.teile.map(t => t.text).join(" ")).join("\n\n");
+}
+// Checkliste: Punkte mit „auto“ prüft der Ablauf (autoPruefungen), die übrigen hakt man selbst ab
+function pruefliste(){
+  const auto = autoPruefungen();
+  return CHECKLISTE.map(c => ({ id: c.id, ok: c.auto && auto[c.auto] ? auto[c.auto]() : null }));
+}
+function gesamtHtml(){
+  if (S.endfassung !== null) return `<textarea data-feld="endfassung" class="endfassung" rows="18" aria-label="Endfassung">${esc(S.endfassung)}</textarea>
+    <p class="leise">Das ist deine freie Endfassung. Änderungen in den Bausteinen wirken sich nicht mehr aus.</p>
+    <button type="button" class="btn klein leise-btn" data-aktion="endfassung-weg">Endfassung verwerfen, zurück zu den Bausteinen</button>`;
+  const abs = gesamttext().absaetze;
+  if (!abs.length) return `<p class="leise">Noch kein Text.</p>`;
+  return abs.map(p => `<p class="absatz rolle-absatz-${p.rolle}">` + p.teile.map(t => `<span data-rolle="${t.rolle}"${farbenAn ? ` class="rolle-${t.rolle}"` : ""}>${esc(t.text)}</span>`).join(" ") + `</p>`).join("");
+}
+// Inhaltliche Checkliste (freiwillig im Thema, Lehrkraft 23.11.2026): zentrale Befunde der Materialien je Maßstab
+// zum Selbstprüfen; ★ = zentral, Fundstellen aus den Befundkarten
+const INHALT = (THEMA.inhalt && Array.isArray(THEMA.inhalt.punkte)) ? THEMA.inhalt.punkte : [];
+function inhaltHtml(){
+  if (!INHALT.length) return "";
+  const karten = THEMA.karten || [], bezuege = THEMA.masstaebe || THEMA.kriterien || [];
+  const fund = p => { const f = []; (p.karten || []).forEach(id => { const k = karten.find(x => x.id === id); if (k && k.fund && f.indexOf(k.fund) < 0) f.push(k.fund); }); return f.join("; "); };
+  const gruppen = bezuege.map(m => ({ name: m.name, punkte: INHALT.filter(p => p.masstab === m.id) })).filter(g => g.punkte.length);
+  const rest = INHALT.filter(p => !bezuege.some(m => m.id === p.masstab));
+  if (rest.length) gruppen.push({ name: "übergreifend", punkte: rest });
+  return `<section class="karte"><h3>${esc(THEMA.inhalt.titel || "Inhalt")}</h3>${THEMA.inhalt.hinweis ? `<p class="leise">${esc(THEMA.inhalt.hinweis)}</p>` : ""}` +
+    gruppen.map(g => `<p class="teil-titel">${esc(g.name)}</p>` + g.punkte.map(p => { const k = "inhalt:" + p.id, fs = fund(p);
+      return `<label class="wahl"><input type="checkbox" data-haken="${esc(k)}"${S.haken[k] ? " checked" : ""}><span>${p.kern ? `<span class="kern-stern" title="zentral">★</span> ` : ""}${esc(p.text)}${fs ? ` <span class="leise">(${esc(fs)})</span>` : ""}</span></label>`; }).join("")).join("") + `</section>`;
+}
+function renderLetzter(){
+  const pl = pruefliste();
+  const liste = CHECKLISTE.map((c, i) => pl[i].ok === null
+    ? `<label class="wahl"><input type="checkbox" data-haken="${esc(c.id)}"${S.haken[c.id] ? " checked" : ""}><span>${esc(c.text)}</span></label>`
+    : `<div class="wahl auto ${pl[i].ok ? "erfuellt" : "offen"}"><span class="marke-auto" aria-hidden="true">${pl[i].ok ? "✓" : "!"}</span><span>${esc(c.text)} <span class="leise">(${pl[i].ok ? "erfüllt" : "noch nicht erfüllt"})</span></span></div>`).join("");
+  return `<h2>Schritt ${LETZTER} · Überarbeiten und abgeben</h2>${speicherWarnung()}
+    <p class="status" data-live="wortzahl-gesamt"></p>
+    <section class="karte"><div class="knoepfe"><h3>Dein Text</h3>
+      ${S.endfassung === null ? `<span><button type="button" class="btn klein leise-btn" data-aktion="farben">${farbenAn ? "Farben aus" : "Farben an"}</button>
+      <button type="button" class="btn klein" data-aktion="endfassung">Als freie Endfassung übernehmen</button></span>` : ""}</div>
+      ${S.endfassung === null && farbenAn ? `<p class="legende">${legende()}</p>` : ""}
+      <div id="gesamt">${gesamtHtml()}</div>
+      ${S.endfassung === null ? `<p class="leise">Ändern kannst du in den Schritten davor: Ein Klick oben auf den Schritt führt dorthin.${farbenHinweis() ? " " + esc(farbenHinweis()) : ""}</p>` : ""}
+      <ul class="hinweise" data-live="hinweise-gesamt"></ul></section>
+    <section class="karte"><h3>Checkliste</h3>${liste}<p class="leise">Die Rechtschreibung prüft die Seite nicht – lies deinen Text zum Schluss noch einmal ganz.</p></section>
+    ${inhaltHtml()}
+    <section class="karte betont"><h3>Abgeben</h3>
+      <label for="druckname" class="teil-titel">Name für den Ausdruck <span class="leise">(freiwillig, wird nicht gespeichert)</span></label>
+      <input type="text" id="druckname" value="${esc(druckName)}" autocomplete="off">
+      <div class="knoepfe abgabe"><button type="button" class="btn voll" data-aktion="drucken">Als PDF sichern</button>
+        <button type="button" class="btn" data-aktion="kopieren">Text kopieren</button></div>
+      <p class="leise">Am iPad: „Als PDF sichern“ → Teilen → „In Dateien sichern“.</p>
+      <div class="knoepfe abgabe"><button type="button" class="btn klein leise-btn" data-aktion="datei-sichern">Stand als Datei sichern</button>
+        <button type="button" class="btn klein leise-btn" data-aktion="datei-laden">Stand aus Datei laden</button></div>
+      <p class="status" id="abgabe-status" role="status"></p></section>`;
+}
+RENDER[LETZTER] = renderLetzter;
+function meldung(t){ ["abgabe-status", "meldung"].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = t; }); }
+function druckFuellen(){
+  const abs = S.endfassung !== null ? S.endfassung.split(/\n\s*\n/) : gesamttext().absaetze.map(p => p.teile.map(t => t.text).join(" "));
+  document.getElementById("druck").innerHTML = `<p class="druck-kopf">${esc(THEMA.kurs)} · ${esc(OP.nomen)}</p>
+    <p class="druck-name">${druckName.trim() ? "Name: " + esc(druckName.trim()) : "Name: _______________________________"}</p>
+    <p class="druck-auftrag">${esc(THEMA.auftrag)}</p>` + abs.filter(x => x.trim()).map(x => `<p>${esc(x.trim())}</p>`).join("") +
+    `<p class="druck-fuss">${woerter(klartext())} Wörter</p>`;
+}
+function drucken(){ druckFuellen(); try { window.print(); } catch (e) {} }
+// Auch Drucken über das Browsermenü (Strg/Cmd+P) zeigt den aktuellen Text
+window.addEventListener("beforeprint", druckFuellen);
+try { const mq = window.matchMedia && window.matchMedia("print"); if (mq && mq.addListener) mq.addListener(m => { if (m.matches) druckFuellen(); }); } catch (e) {}
+function exportDatei(){ return JSON.stringify(Object.assign({}, S, { gesichert: new Date().toISOString() })); }
+let importGrund = "";   // nach einem abgelehnten Import: "ablauf" = Stand aus einem anderen Ablauf, sonst ""
+function importDatei(text){
+  importGrund = "";
+  let o; try { o = JSON.parse(text); } catch (e) { return false; }
+  if (fremderAblauf(o)){ importGrund = "ablauf"; return false; }
+  const n = normalisieren(o); if (!n) return false;
+  S = n; speichern(); render(true); return true;
+}
+function importMitMeldung(text){
+  meldung(importDatei(text) ? "Stand geladen."
+    : importGrund === "ablauf" ? "Diese Datei gehört zu einer anderen Aufgabe zu diesem Thema und lässt sich hier nicht laden. Dein Stand bleibt unverändert."
+    : "Diese Datei ist kein Stand dieses Writing Labs.");
+}
+function kopieren(){
+  const t = klartext();
+  const fallback = () => { const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand && document.execCommand("copy"); } catch (e) {} ta.remove(); meldung(ok ? "Text kopiert." : "Kopieren ging nicht – markiere den Text oben und kopiere ihn selbst."); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => meldung("Text kopiert."), fallback); else fallback();
+}
+
+// Live-Teile: werden beim Tippen neu gesetzt, ohne die Eingabefelder anzufassen
+const LIVE_KERN = {
+  "wortzahl-gesamt": () => { const n = woerter(klartext()), [a, b] = THEMA.wortziel; return `<span class="zahl">${n}</span> Wörter · Ziel ${a}–${b}${n < a ? " · noch etwas zu kurz" : n > b + 100 ? " · deutlich länger als verlangt: Ist alles nötig?" : ""}`; },
+  "hinweise-gesamt": () => hinweisListe(hinweiseGesamt()),
+};
+const LIVE = Object.assign({}, LIVE_ABLAUF, LIVE_KERN);
+function aktualisieren(){
+  document.querySelectorAll("[data-live]").forEach(el => { const f = LIVE[el.getAttribute("data-live")]; if (f) el.innerHTML = f(el); });
+  kopfZeichnen();
+}
+function kopfZeichnen(){
+  document.getElementById("kopf-unter").textContent = THEMA.titel + " · " + schrittName(S.schritt);
+  document.getElementById("hilfen").checked = S.hilfen;
+  document.getElementById("schritte").innerHTML = Array.from({ length: SCHRITT_ZAHL }, (_, n) => n).map(n => {
+    const zu = n > S.schritt && !darfWeiter(n).ok;
+    return `<li data-schritt="${n}" class="${n === S.schritt ? "jetzt" : n < S.schritt ? "fertig" : ""}${zu ? " zu" : ""}"><button type="button" data-aktion="gehe" data-n="${n}"${n === S.schritt ? ' aria-current="step"' : ""}><span class="nr">${n}</span><span class="wort">${esc(schrittName(n))}</span></button></li>`;
+  }).join("");
+  document.getElementById("zurueck").disabled = S.schritt === 0;
+  const w = document.getElementById("weiter");
+  w.classList.toggle("hidden", S.schritt === 0 || S.schritt === LETZTER);
+}
+function render(nachOben){
+  const y = window.scrollY || 0;
+  document.getElementById("inhalt").innerHTML = endfassungHinweis() + RENDER[S.schritt]();
+  document.getElementById("sperre").textContent = "";
+  aktualisieren();
+  try { window.scrollTo(0, nachOben ? 0 : y); } catch (e) {}
+}
+function geheZu(n){
+  if (n < 0 || n > LETZTER) return false;
+  if (n > S.schritt){ const d = darfWeiter(n); if (!d.ok){ document.getElementById("sperre").textContent = d.grund; return false; } }
+  S.schritt = n; speichern(); render(true);
+  return true;
+}
+
+// ============================================================ Eingaben
+// Ziel eines Satzanfangs: „pfad.im.zustand“ (Feld mit data-feld) oder „art:id:teil“ (Feld mit data-art="id" data-teil="teil")
+function feldFuer(ziel){
+  const z = ziel.split(":");
+  if (z.length === 3 && /^[a-z]+$/.test(z[0])) return document.querySelector(`[data-${z[0]}="${z[1]}"][data-teil="${z[2]}"]`);
+  return document.querySelector(`[data-feld="${ziel}"]`);
+}
+function setzeFeld(el){
+  const v = el.value;
+  if (el.hasAttribute("data-feld")){
+    const p = el.getAttribute("data-feld").split(".");
+    if (p.length === 1) S[p[0]] = v; else S[p[0]][p[1]] = v;
+    return true;
+  }
+  const art = Object.keys(FELD_ABLAUF).find(a => el.hasAttribute(a));
+  if (!art) return false;
+  FELD_ABLAUF[art](el, v);
+  return true;
+}
+document.addEventListener("input", e => {
+  const el = e.target;
+  if (el.type === "checkbox" || el.type === "radio" || el.type === "file" || el.tagName === "SELECT") return;
+  if (el.id === "druckname"){ druckName = el.value; return; }
+  if (setzeFeld(el)){ speichern(); aktualisieren(); }
+});
+const AENDERUNG = Object.assign({}, AENDERUNG_ABLAUF);
+document.addEventListener("change", e => {
+  const el = e.target;
+  if (el.id === "hilfen"){ S.hilfen = el.checked; speichern(); render(); return; }
+  if (aenderungAblauf(el)) return;
+  if (el.hasAttribute("data-haken")){ const k = el.getAttribute("data-haken"); if (el.checked) S.haken[k] = true; else delete S.haken[k]; speichern(); return; }
+  if (el.id === "datei"){
+    const f = el.files && el.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => { if (!hatInhalt() || window.confirm("Dein aktueller Stand auf diesem Gerät wird durch die Datei ersetzt. Fortfahren?")) importMitMeldung(String(r.result)); el.value = ""; };
+    r.readAsText(f); return;
+  }
+  if (AENDERUNG[el.getAttribute("data-wahl")]){ AENDERUNG[el.getAttribute("data-wahl")](el); speichern(); render(); }
+});
+const AKTION_KERN = {
+  gehe: el => geheZu(+el.getAttribute("data-n")),
+  satzanfang: el => {
+    const feld = feldFuer(el.getAttribute("data-ziel")); if (!feld) return;
+    const m = el.getAttribute("data-m");
+    const t = satzanfangText((THEMA.satzanfaenge[el.getAttribute("data-liste")] || [])[+el.getAttribute("data-i")] || "", m, el.getAttribute("data-am"));
+    feld.value = feld.value.trim() ? feld.value.replace(/\s*$/, " ") + t : t;
+    setzeFeld(feld); speichern(); aktualisieren();
+    feld.focus(); try { feld.setSelectionRange(feld.value.length, feld.value.length); } catch (e) {}
+  },
+  impuls: el => { const k = el.getAttribute("data-k"); S.impulse[k] = (S.impulse[k] || 0) + 1; speichern(); render(); },
+  karten: () => { S.karten = !S.karten; speichern(); render(); },
+  farben: () => { farbenAn = !farbenAn; render(); },
+  endfassung: () => { if (window.confirm("Den Text als freie Endfassung übernehmen? Danach gibt es keine Farbansicht mehr, und Änderungen in den Bausteinen wirken sich nicht mehr aus.")){ S.endfassung = klartext(); speichern(); render(); } },
+  "endfassung-weg": () => { if (window.confirm("Endfassung verwerfen? Deine Änderungen darin gehen verloren; der Text kommt wieder aus den Bausteinen.")){ S.endfassung = null; speichern(); render(); } },
+  drucken: () => drucken(),
+  kopieren: () => kopieren(),
+  "datei-sichern": () => {
+    try {
+      const url = URL.createObjectURL(new Blob([exportDatei()], { type: "application/json" }));
+      const a = document.createElement("a"); a.href = url; a.download = "writinglab-" + THEMA.kennung + ".json"; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000); meldung("Stand als Datei gesichert. Auf einem anderen Gerät: „Stand aus Datei laden“.");
+    } catch (e) { meldung("Sichern ging nicht. Kopiere zur Sicherheit deinen Text."); }
+  },
+  "datei-laden": () => { const f = document.getElementById("datei"); if (f) f.click(); },
+  neu: () => { if (window.confirm("Wirklich neu beginnen? Dein bisheriger Text auf diesem Gerät wird gelöscht.")){ S = neuerZustand(); speichern(); render(true); } },
+};
+const AKTION = Object.assign({}, AKTION_ABLAUF, AKTION_KERN);
+document.addEventListener("click", e => {
+  const el = e.target.closest("button");
+  if (!el) return;
+  if (el.id === "los") return void geheZu(1);
+  if (el.id === "weiter") return void geheZu(S.schritt + 1);
+  if (el.id === "zurueck") return void geheZu(S.schritt - 1);
+  const a = el.getAttribute("data-aktion");
+  if (a && AKTION[a]) AKTION[a](el);
+});
+
+render(true);
+</script>
+</body>
+</html>
